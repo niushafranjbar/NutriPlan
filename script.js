@@ -276,3 +276,116 @@ if (mealContainer) {
     document.getElementById("caloriesRemaining").textContent =
         dailyGoal || "--";
 }
+ // DEMO RESTAURANT DATA
+
+    const restaurants = [
+        {
+            name: "Green Bowl",
+            cuisine: "Healthy",
+            price: "budget",
+            description: "Fresh salads and healthy bowls."
+        },
+        {
+            name: "Bella Italia",
+            cuisine: "Italian",
+            price: "medium",
+            description: "Italian pasta and traditional dishes."
+        },
+        {
+            name: "Spice Garden",
+            cuisine: "Indian",
+            price: "medium",
+            description: "Indian curries and flavorful meals."
+        },
+        {
+            name: "Persian Table",
+            cuisine: "Persian",
+            price: "expensive",
+            description: "Traditional Persian food and grilled dishes."
+        },
+        {
+            name: "Sakura Kitchen",
+            cuisine: "Japanese",
+            price: "expensive",
+            description: "Japanese dishes and fresh ingredients."
+        }
+    ];
+
+    function displayRestaurants() {
+
+        const selectedCuisine = cuisineFilter.value;
+        const selectedPrice = priceFilter.value;
+
+        const filteredRestaurants = restaurants.filter(restaurant => {
+
+            const matchesCuisine =
+                !selectedCuisine ||
+                restaurant.cuisine === selectedCuisine;
+
+            const matchesPrice =
+                !selectedPrice ||
+                restaurant.price === selectedPrice;
+
+            return matchesCuisine && matchesPrice;
+
+        });
+
+        resultsContainer.innerHTML = "";
+
+        const heading = document.createElement("p");
+        heading.textContent = "Demo results — not real restaurant listings.";
+        resultsContainer.appendChild(heading);
+
+        if (filteredRestaurants.length === 0) {
+
+            const message = document.createElement("p");
+            message.textContent = "No restaurants found. Try different filters.";
+            resultsContainer.appendChild(message);
+
+            return;
+        }
+
+        filteredRestaurants.forEach(restaurant => {
+
+            const card = document.createElement("div");
+            card.className = "restaurant-card";
+
+            const name = document.createElement("h2");
+            name.textContent = restaurant.name;
+
+            const description = document.createElement("p");
+            description.textContent = restaurant.description;
+
+            const cuisine = document.createElement("p");
+            cuisine.textContent = "Cuisine: " + restaurant.cuisine;
+
+            const price = document.createElement("p");
+            price.textContent = "Price: " + restaurant.price;
+
+            card.appendChild(name);
+            card.appendChild(description);
+            card.appendChild(cuisine);
+            card.appendChild(price);
+
+            resultsContainer.appendChild(card);
+
+        });
+    }
+
+    restaurantSearchButton.addEventListener("click", function() {
+
+        const location = locationInput.value.trim();
+
+        if (!location) {
+            alert("Please enter a location first.");
+            return;
+        }
+
+        displayRestaurants();
+
+    });
+
+    cuisineFilter.addEventListener("change", displayRestaurants);
+    priceFilter.addEventListener("change", displayRestaurants);
+
+}
