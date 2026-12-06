@@ -556,3 +556,124 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+/* =========================
+   RESTAURANT FINDER PAGE
+========================= */
+
+.restaurants-page {
+    min-height: 80vh;
+    padding: 60px 8%;
+    background: #f7f8f3;
+    text-align: center;
+}
+
+.restaurants-page h1 {
+    color: #183D35;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.restaurants-page > p {
+    color: #777;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+/* SEARCH BAR */
+
+.restaurant-search {
+    max-width: 700px;
+    margin: 0 auto 25px;
+    display: flex;
+    gap: 12px;
+}
+
+.restaurant-search input {
+    flex: 1;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.restaurant-search input:focus {
+    border-color: #71957A;
+}
+
+.restaurant-search button {
+    padding: 15px 25px;
+    background: #183D35;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.restaurant-search button:hover {
+    background: #315B4D;
+}
+
+/* FILTERS */
+
+.restaurant-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.restaurant-filters select {
+    padding: 12px 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* RESULTS */
+
+#restaurantResults {
+    max-width: 1000px;
+    margin: auto;
+    color: #777;
+    line-height: 1.7;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .restaurant-search {
+        flex-direction: column;
+    }
+
+    .restaurant-filters {
+        flex-direction: column;
+    }
+
+    .restaurants-page h1 {
+        font-size: 27px;
+    }
+}
+/* RESTAURANT CARDS */
+
+.restaurant-card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.restaurant-card h2 {
+    color: #183D35;
+    margin-bottom: 12px;
+}
+
+.restaurant-card p {
+    color: #777;
+    margin-bottom: 8px;
+}
