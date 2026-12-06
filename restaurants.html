@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Finder | NutriPlan</title>
+
+    <link rel="stylesheet" href="style.css">
+   <link
+    href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css"
+    rel="stylesheet"
+/>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                Nutri<span>Plan</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="profile.html">My Profile</a>
+                <a href="calculator.html">BMI & Calories</a>
+                <a href="meal-planner.html">Meal Planner</a>
+                <a href="recipes.html">Recipes</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="restaurants-page">
+
+        <h1>Find Healthy Restaurants</h1>
+
+        <p>
+            Discover restaurants and explore healthier food options.
+        </p>
+
+        <div class="restaurant-search">
+
+            <input
+                type="text"
+                id="restaurantLocation"
+                placeholder="Enter your city or location"
+            >
+
+            <button id="searchRestaurants">
+                Search
+            </button>
+
+        </div>
+
+        <div class="restaurant-filters">
+
+            <select id="cuisineFilter">
+                <option value="">All Cuisines</option>
+                <option value="Italian">Italian</option>
+                <option value="Indian">Indian</option>
+                <option value="Persian">Persian</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Healthy">Healthy Food</option>
+            </select>
+
+            <select id="priceFilter">
+                <option value="">All Prices</option>
+                <option value="budget">Budget Friendly</option>
+                <option value="medium">Moderate</option>
+                <option value="expensive">Expensive</option>
+            </select>
+
+        </div>
+
+      <div id="restaurantMap"></div>
+<a
+    id="maptoolkit-attribution"
+    href="https://www.maptoolkit.org/"
+    target="_blank"
+    rel="noopener"
+>
+    <img
+        src="https://www.maptoolkit.org/assets/maptoolkit-attribution.png"
+        alt="Maptoolkit"
+    >
+</a>
+<div id="restaurantResults">
+
+    <p>
+        Enter a location to discover restaurants.
+    </p>
+
+</div>
+    </main>
+
+    <footer>
+        <p>© 2026 NutriPlan. All rights reserved.</p>
+    </footer>
+<script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
