@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Planner | NutriPlan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Nutri<span>Plan</span></div>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="profile.html">My Profile</a>
+                <a href="calculator.html">BMI & Calories</a>
+                <a href="meal-planner.html">Meal Planner</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="meal-page">
+
+        <h1>My Meal Planner</h1>
+        <p>Plan your meals and track your daily calories.</p>
+
+        <div class="meal-summary">
+            <div>
+                <h3>Daily Calorie Goal</h3>
+                <p id="dailyGoal">--</p>
+            </div>
+
+            <div>
+                <h3>Calories Consumed</h3>
+                <p id="caloriesConsumed">0</p>
+            </div>
+
+            <div>
+                <h3>Calories Remaining</h3>
+                <p id="caloriesRemaining">--</p>
+            </div>
+        </div>
+
+        <div class="meal-container">
+
+            <section class="meal-card">
+                <h2>Breakfast</h2>
+                <input type="text" placeholder="Food name" class="food-name">
+                <input type="number" placeholder="Calories" class="food-calories">
+                <button class="add-meal">Add Food</button>
+                <ul class="food-list"></ul>
+            </section>
+
+            <section class="meal-card">
+                <h2>Lunch</h2>
+                <input type="text" placeholder="Food name" class="food-name">
+                <input type="number" placeholder="Calories" class="food-calories">
+                <button class="add-meal">Add Food</button>
+                <ul class="food-list"></ul>
+            </section>
+
+            <section class="meal-card">
+                <h2>Dinner</h2>
+                <input type="text" placeholder="Food name" class="food-name">
+                <input type="number" placeholder="Calories" class="food-calories">
+                <button class="add-meal">Add Food</button>
+                <ul class="food-list"></ul>
+            </section>
+
+            <section class="meal-card">
+                <h2>Snacks</h2>
+                <input type="text" placeholder="Food name" class="food-name">
+                <input type="number" placeholder="Calories" class="food-calories">
+                <button class="add-meal">Add Food</button>
+                <ul class="food-list"></ul>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 NutriPlan. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

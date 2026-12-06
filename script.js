@@ -1,0 +1,278 @@
+// SMOOTH SCROLLING
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function(event) {
+        const target = document.querySelector(
+            this.getAttribute("href")
+        );
+
+        if (target) {
+            event.preventDefault();
+            target.scrollIntoView({ behavior: "smooth" });
+        }
+    });
+});
+
+
+// PROFILE FORM
+
+const profileForm = document.getElementById("profileForm");
+
+if (profileForm) {
+
+    // LOAD SAVED PROFILE
+
+    const existingProfile = localStorage.getItem("userProfile");
+
+    if (existingProfile) {
+        const profile = JSON.parse(existingProfile);
+
+        document.getElementById("age").value = profile.age;
+        document.getElementById("gender").value = profile.gender;
+        document.getElementById("height").value = profile.height;
+        document.getElementById("weight").value = profile.weight;
+        document.getElementById("activity").value = profile.activity;
+        document.getElementById("goal").value = profile.goal;
+    }
+
+    // SAVE PROFILE
+
+    profileForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const age = Number(document.getElementById("age").value);
+        const height = Number(document.getElementById("height").value);
+        const weight = Number(document.getElementById("weight").value);
+
+        if (age < 18 || age > 120) {
+            document.getElementById("profileMessage").textContent =
+                "You must be between 18 and 120 years old.";
+            return;
+        }
+
+        if (height < 100 || height > 250) {
+            document.getElementById("profileMessage").textContent =
+                "Height must be between 100 and 250 cm.";
+            return;
+        }
+
+        if (weight < 25 || weight > 300) {
+            document.getElementById("profileMessage").textContent =
+                "Weight must be between 25 and 300 kg.";
+            return;
+        }
+
+        const profile = {
+            age: age,
+            gender: document.getElementById("gender").value,
+            height: height,
+            weight: weight,
+            activity: document.getElementById("activity").value,
+            goal: document.getElementById("goal").value
+        };
+
+        localStorage.setItem("userProfile", JSON.stringify(profile));
+
+        document.getElementById("profileMessage").textContent =
+            "Your profile has been saved successfully!";
+
+    });
+}
+
+
+// BMI AND CALORIE CALCULATOR
+
+const calculatorContent = document.getElementById("calculatorContent");
+
+if (calculatorContent) {
+
+    const savedProfile = localStorage.getItem("userProfile");
+    const message = document.getElementById("calculatorMessage");
+
+    if (!savedProfile) {
+
+        message.textContent = "Please create your profile first.";
+        calculatorContent.style.display = "none";
+
+    } else {
+
+        const profile = JSON.parse(savedProfile);
+
+        const age = Number(profile.age);
+        const height = Number(profile.height);
+        const weight = Number(profile.weight);
+        const activity = Number(profile.activity);
+
+        const gender = profile.gender;
+        const goal = profile.goal;
+
+        if (
+            !age || !height || !weight ||
+            !activity || !gender || !goal ||
+            age < 18 || age > 120 ||
+            height < 100 || height > 250 ||
+            weight < 25 || weight > 300
+        ) {
+
+            message.textContent =
+                "Your profile information is incomplete or invalid. Please edit your profile.";
+
+            calculatorContent.style.display = "none";
+
+        } else {
+
+            // BMI CALCULATION
+
+            const heightInMeters = height / 100;
+            const bmi = weight / (heightInMeters * heightInMeters);
+
+            let category;
+
+            if (bmi < 18.5) {
+                category = "Underweight";
+            } else if (bmi < 25) {
+                category = "Normal weight";
+            } else if (bmi < 30) {
+                category = "Overweight";
+            } else {
+                category = "Obesity range";
+            }
+
+            // BMR CALCULATION
+
+            let bmr;
+
+            if (gender === "male") {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+            } else {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            }
+
+            // TDEE CALCULATION
+
+            const tdee = bmr * activity;
+
+            // DAILY CALORIE TARGET
+
+            let calorieTarget;
+            let goalText;
+
+            if (goal === "lose") {
+                calorieTarget = tdee * 0.85;
+                goalText = "Your goal is weight loss.";
+            } else if (goal === "gain") {
+                calorieTarget = tdee * 1.10;
+                goalText = "Your goal is weight gain.";
+            } else {
+                calorieTarget = tdee;
+                goalText = "Your goal is weight maintenance.";
+            }
+
+            // DISPLAY RESULTS
+
+            document.getElementById("bmiResult").textContent =
+                bmi.toFixed(1);
+
+            document.getElementById("bmiCategory").textContent =
+                category;
+
+            document.getElementById("bmrResult").textContent =
+                Math.round(bmr);
+
+            document.getElementById("tdeeResult").textContent =
+                Math.round(tdee);
+
+            document.getElementById("targetResult").textContent =
+                Math.round(calorieTarget);
+
+            document.getElementById("goalMessage").textContent =
+                goalText;
+        }
+    }
+}
+// MEAL PLANNER
+
+const mealContainer = document.querySelector(".meal-container");
+
+if (mealContainer) {
+
+    const savedProfile = localStorage.getItem("userProfile");
+
+    let dailyGoal = 0;
+
+    if (savedProfile) {
+        const profile = JSON.parse(savedProfile);
+
+        const age = Number(profile.age);
+        const height = Number(profile.height);
+        const weight = Number(profile.weight);
+        const activity = Number(profile.activity);
+
+        let bmr;
+
+        if (profile.gender === "male") {
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+        } else {
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+        }
+
+        const tdee = bmr * activity;
+
+        if (profile.goal === "lose") {
+            dailyGoal = Math.round(tdee * 0.85);
+        } else if (profile.goal === "gain") {
+            dailyGoal = Math.round(tdee * 1.10);
+        } else {
+            dailyGoal = Math.round(tdee);
+        }
+    }
+
+    let totalCalories = 0;
+
+    document.getElementById("dailyGoal").textContent =
+        dailyGoal || "--";
+
+    document.querySelectorAll(".add-meal").forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            const card = button.closest(".meal-card");
+
+            const nameInput = card.querySelector(".food-name");
+            const caloriesInput = card.querySelector(".food-calories");
+
+            const foodName = nameInput.value.trim();
+            const calories = Number(caloriesInput.value);
+
+            if (!foodName || calories <= 0 || !Number.isFinite(calories)) {
+                alert("Please enter a food name and valid calories.");
+                return;
+            }
+
+            const list = card.querySelector(".food-list");
+
+            const item = document.createElement("li");
+
+            item.textContent = foodName + " - " + calories + " kcal";
+
+            list.appendChild(item);
+
+            totalCalories += calories;
+
+            document.getElementById("caloriesConsumed").textContent =
+                totalCalories;
+
+            document.getElementById("caloriesRemaining").textContent =
+                dailyGoal ? dailyGoal - totalCalories : "--";
+
+            nameInput.value = "";
+            caloriesInput.value = "";
+
+        });
+
+    });
+
+    document.getElementById("caloriesRemaining").textContent =
+        dailyGoal || "--";
+}

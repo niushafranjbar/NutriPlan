@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI & Calories | NutriPlan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                Nutri<span>Plan</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="profile.html">My Profile</a>
+                <a href="calculator.html">BMI & Calories</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="calculator-page">
+
+        <div class="calculator-container">
+
+            <h1>BMI & Calorie Calculator</h1>
+
+            <p>
+                Discover your body metrics and daily calorie requirements.
+            </p>
+
+            <div id="calculatorContent">
+
+                <div class="results-grid">
+
+                    <div class="result-card">
+                        <h3>Your BMI</h3>
+                        <p id="bmiResult">--</p>
+                        <span id="bmiCategory">BMI Category</span>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Your BMR</h3>
+                        <p id="bmrResult">--</p>
+                        <span>Calories / day</span>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Your TDEE</h3>
+                        <p id="tdeeResult">--</p>
+                        <span>Calories / day</span>
+                    </div>
+
+                    <div class="result-card highlight-card">
+                        <h3>Daily Calorie Target</h3>
+                        <p id="targetResult">--</p>
+                        <span>Recommended calories / day</span>
+                    </div>
+
+                </div>
+
+                <p id="goalMessage"></p>
+
+            </div>
+
+            <p id="calculatorMessage"></p>
+
+            <a href="profile.html" class="main-button">
+                Edit My Profile
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 NutriPlan. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
