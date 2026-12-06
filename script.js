@@ -276,6 +276,17 @@ if (mealContainer) {
     document.getElementById("caloriesRemaining").textContent =
         dailyGoal || "--";
 }
+// RESTAURANT FINDER
+
+const restaurantSearchButton = document.getElementById("searchRestaurants");
+
+if (restaurantSearchButton) {
+
+    const locationInput = document.getElementById("restaurantLocation");
+    const cuisineFilter = document.getElementById("cuisineFilter");
+    const priceFilter = document.getElementById("priceFilter");
+    const resultsContainer = document.getElementById("restaurantResults");
+
  // DEMO RESTAURANT DATA
 
     const restaurants = [
