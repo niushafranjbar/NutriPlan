@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Planner | NutriPlan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            Nutri<span>Plan</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="progress.html">Progress</a>
+            <a href="calculator.html">Calorie Calculator</a>
+            <a href="recipes.html">Healthy Recipes</a>
+           <a href="meal-planner.html" class="active">Meal Planner</a>
+            <a href="restaurants.html">Restaurant Finder</a>
+        </div>
+ <div class="profile-menu">
+
+    <button class="profile-icon" id="profileIcon">
+       <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="4"/>
+    <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+</svg>
+    </button>
+
+    <div class="profile-dropdown" id="profileDropdown">
+
+        <h3>My Profile</h3>
+
+        <p>Name: <span id="menuName">--</span></p>
+        <p>Age: <span id="menuAge">--</span></p>
+        <p>Height: <span id="menuHeight">--</span> cm</p>
+        <p>Weight: <span id="menuWeight">--</span> kg</p>
+
+        <a href="profile.html">Edit Profile</a>
+
+    </div>
+
+</div>
+
+    </nav>
+</header>
+
+    <main class="meal-page">
+
+        <h1>My Meal Planner</h1>
+        <p>Plan your meals and track your daily calories.</p>
+
+        <div class="meal-summary">
+            <div>
+                <h3>Daily Calorie Goal</h3>
+                <p id="dailyGoal">--</p>
+            </div>
+
+            <div>
+                <h3>Calories Consumed</h3>
+                <p id="caloriesConsumed">0</p>
+            </div>
+
+            <div>
+                <h3>Calories Remaining</h3>
+                <p id="caloriesRemaining">--</p>
+            </div>
+        </div>
+<!-- FOOD DATABASE -->
+
+<section class="food-database">
+
+    <h2>Food Database</h2>
+
+    <p>
+        Search for ingredients and explore their nutritional information.
+    </p>
+
+    <input
+        type="text"
+        id="foodSearch"
+        placeholder="Search food in English or Persian..."
+    >
+
+    <div class="food-categories">
+        <button type="button" data-category="all">All</button>
+        <button type="button" data-category="protein">Protein</button>
+        <button type="button" data-category="vegetables">Vegetables</button>
+        <button type="button" data-category="fruits">Fruits</button>
+        <button type="button" data-category="grains">Grains</button>
+        <button type="button" data-category="dairy">Dairy</button>
+        <button type="button" data-category="nuts">Nuts & Seeds</button>
+        <button type="button" data-category="oils">Oils</button>
+    </div>
+
+    <div id="foodResults" class="food-results">
+        <p>Search or select a category to explore foods.</p>
+    </div>
+
+</section>
+
+
+<!-- SELECTED FOOD DETAILS -->
+
+<section class="food-details" id="foodDetails">
+
+    <h2>Food Details</h2>
+
+    <div id="foodInformation">
+        <p>Select a food item to see its nutritional information.</p>
+    </div>
+
+    <label for="servingSize">Serving Size</label>
+    <select id="servingSize" disabled>
+        <option value="">Select a serving size</option>
+    </select>
+
+    <label for="targetMeal">Add to Meal</label>
+    <select id="targetMeal">
+        <option value="Breakfast">Breakfast</option>
+        <option value="Lunch">Lunch</option>
+        <option value="Dinner">Dinner</option>
+        <option value="Snacks">Snacks</option>
+    </select>
+
+    <button type="button" id="addSelectedFood" disabled>
+        Add to Meal Plan
+    </button>
+
+</section>
+        <div class="meal-container">
+
+            <section class="meal-card">
+                <h2>Breakfast</h2>
+                <input type="text" placeholder="Food name" class="food-name">
+                <input type="number" placeholder="Calories" class="food-calories">
+                <button class="add-meal">Add Food</button>
+                <ul class="food-list"></ul>
+            </section>
+
+            <section class="meal-card">
+                <h2>Lunch</h2>
+                <input type="text" placeholder="Food name" class="food-name">
+                <input type="number" placeholder="Calories" class="food-calories">
+                <button class="add-meal">Add Food</button>
+                <ul class="food-list"></ul>
+            </section>
+
+            <section class="meal-card">
+                <h2>Dinner</h2>
+                <input type="text" placeholder="Food name" class="food-name">
+                <input type="number" placeholder="Calories" class="food-calories">
+                <button class="add-meal">Add Food</button>
+                <ul class="food-list"></ul>
+            </section>
+
+            <section class="meal-card">
+                <h2>Snacks</h2>
+                <input type="text" placeholder="Food name" class="food-name">
+                <input type="number" placeholder="Calories" class="food-calories">
+                <button class="add-meal">Add Food</button>
+                <ul class="food-list"></ul>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 NutriPlan. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
