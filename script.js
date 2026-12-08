@@ -1420,5 +1420,33 @@ if (savedProfile) {
 
     updateProgress();
 }
+// PROFILE DROPDOWN
 
+const profileIcon = document.getElementById("profileIcon");
+const profileDropdown = document.getElementById("profileDropdown");
+
+if (profileIcon && profileDropdown) {
+
+    profileIcon.addEventListener("click", function() {
+
+        profileDropdown.classList.toggle("show");
+
+        const profile = JSON.parse(
+            localStorage.getItem("userProfile")
+        ) || {};
+
+        document.getElementById("menuName").textContent =
+            profile.name || "--";
+
+        document.getElementById("menuAge").textContent =
+            profile.age || "--";
+
+        document.getElementById("menuHeight").textContent =
+            profile.height || "--";
+
+        document.getElementById("menuWeight").textContent =
+            profile.weight || "--";
+
+    });
+}
 
