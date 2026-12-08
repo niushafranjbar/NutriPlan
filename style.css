@@ -1618,3 +1618,38 @@ html[dir="rtl"] .language-switch {
 #weightHistory h3 {
     text-align: center;
 }
+/* CENTER PROGRESS SECTION */
+
+.weight-section {
+    text-align: center;
+}
+
+.weight-section h2 {
+    text-align: center;
+}
+
+.weight-chart {
+    text-align: center;
+}
+
+.weight-chart h2 {
+    text-align: center;
+}
+
+#weightHistory {
+    text-align: center;
+}
+
+#weightHistory h3 {
+    text-align: center;
+}
+
+#weightForm {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+#weightForm .form-group {
+    text-align: left;
+}
