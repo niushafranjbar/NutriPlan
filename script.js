@@ -1105,3 +1105,50 @@ if (languageToggle) {
 
     });
 }
+// LOGIN FORM
+
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        if (email === "" || password === "") {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        alert("Login form submitted successfully!");
+    });
+}
+
+
+// SIGN UP FORM
+
+const signupForm = document.getElementById("signupForm");
+
+if (signupForm) {
+    signupForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("signupName").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+        const password = document.getElementById("signupPassword").value;
+
+        if (name === "" || email === "" || password === "") {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        if (password.length < 8) {
+            alert("Password must contain at least 8 characters.");
+            return;
+        }
+
+        alert("Your account has been created successfully!");
+    });
+}
+
