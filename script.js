@@ -1270,6 +1270,23 @@ const currentWeightValue =
         ? Number(currentProfile.weight)
         : weights[weights.length - 1].weight;
 
+// SYNC CURRENT WEIGHT WITH CHART HISTORY
+
+const today = new Date().toLocaleDateString("en-GB");
+
+const lastRecord = weights[weights.length - 1];
+
+if (lastRecord && lastRecord.date === today) {
+    lastRecord.weight = currentWeightValue;
+} else if (!lastRecord || lastRecord.weight !== currentWeightValue) {
+    weights.push({
+        weight: currentWeightValue,
+        date: today
+    });
+}
+
+localStorage.setItem("weightHistory", JSON.stringify(weights));
+
 const change = currentWeightValue - firstWeight;
 
 currentWeight.textContent = currentWeightValue + " kg";
