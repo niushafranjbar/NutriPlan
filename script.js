@@ -73,7 +73,26 @@ if (profileForm) {
         };
 
         localStorage.setItem("userProfile", JSON.stringify(profile));
+// SYNC PROFILE WEIGHT WITH PROGRESS
 
+let weights = JSON.parse(
+    localStorage.getItem("weightHistory")
+) || [];
+
+if (weights.length === 0) {
+
+    const today = new Date().toLocaleDateString("en-GB");
+
+    weights.push({
+        weight: profile.weight,
+        date: today
+    });
+
+    localStorage.setItem(
+        "weightHistory",
+        JSON.stringify(weights)
+    );
+}
         document.getElementById("profileMessage").textContent =
             "Your profile has been saved successfully!";
 
