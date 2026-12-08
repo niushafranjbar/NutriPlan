@@ -1151,4 +1151,82 @@ if (signupForm) {
         alert("Your account has been created successfully!");
     });
 }
+// PROGRESS PAGE
+
+const weightForm = document.getElementById("weightForm");
+
+if (weightForm) {
+
+    const weightInput = document.getElementById("weightInput");
+    const weightHistory = document.getElementById("weightHistory");
+
+    let weights = JSON.parse(localStorage.getItem("weightHistory")) || [];
+
+    function updateProgress() {
+
+        const currentWeight = document.getElementById("currentWeight");
+        const startingWeight = document.getElementById("startingWeight");
+        const weightChange = document.getElementById("weightChange");
+
+        if (weights.length === 0) {
+            currentWeight.textContent = "-- kg";
+            startingWeight.textContent = "-- kg";
+            weightChange.textContent = "-- kg";
+            weightHistory.innerHTML = "<p>No weight records yet.</p>";
+            return;
+        }
+
+        const firstWeight = weights[0].weight;
+        const latestWeight = weights[weights.length - 1].weight;
+        const change = latestWeight - firstWeight;
+
+        currentWeight.textContent = latestWeight + " kg";
+        startingWeight.textContent = firstWeight + " kg";
+
+        weightChange.textContent =
+            (change > 0 ? "+" : "") + change.toFixed(1) + " kg";
+
+        weightHistory.innerHTML = "<h3>Recorded Weights</h3>";
+
+        weights.slice().reverse().forEach(record => {
+
+            const item = document.createElement("p");
+
+            item.textContent =
+                record.date + " — " + record.weight + " kg";
+
+            weightHistory.appendChild(item);
+
+        });
+    }
+
+    weightForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const weight = parseFloat(weightInput.value);
+
+        if (isNaN(weight) || weight <= 0) {
+            alert("Please enter a valid weight.");
+            return;
+        }
+
+        const today = new Date().toLocaleDateString("en-GB");
+
+        weights.push({
+            weight: weight,
+            date: today
+        });
+
+        localStorage.setItem("weightHistory", JSON.stringify(weights));
+
+        weightInput.value = "";
+
+        updateProgress();
+
+    });
+
+    updateProgress();
+}
+
 
