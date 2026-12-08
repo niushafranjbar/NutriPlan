@@ -1169,13 +1169,55 @@ let weightChart = null;
         const weightChange = document.getElementById("weightChange");
 
         if (weights.length === 0) {
-            currentWeight.textContent = "-- kg";
-            startingWeight.textContent = "-- kg";
-            weightChange.textContent = "-- kg";
-            weightHistory.innerHTML = "<p>No weight records yet.</p>";
-            return;
+    currentWeight.textContent = "-- kg";
+    startingWeight.textContent = "-- kg";
+    weightChange.textContent = "-- kg";
+    weightHistory.innerHTML = "<p>No weight records yet.</p>";
+
+    const chartCanvas = document.getElementById("weightChart");
+
+    if (chartCanvas && typeof Chart !== "undefined") {
+
+        if (weightChart) {
+            weightChart.destroy();
         }
 
+        weightChart = new Chart(chartCanvas, {
+            type: "line",
+            data: {
+                labels: [],
+                datasets: [{
+                    label: "Weight (kg)",
+                    data: [],
+                    borderColor: "#789477",
+                    backgroundColor: "rgba(120, 148, 119, 0.15)"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Date"
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: "Weight (kg)"
+                        },
+                        min: 0,
+                        max: 100
+                    }
+                }
+            }
+        });
+    }
+
+    return;
+}
         const firstWeight = weights[0].weight;
         const latestWeight = weights[weights.length - 1].weight;
         const change = latestWeight - firstWeight;
