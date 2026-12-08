@@ -73,45 +73,33 @@ if (profileForm) {
         };
 
         localStorage.setItem("userProfile", JSON.stringify(profile));
-         // UPDATE WEIGHT HISTORY
+       // UPDATE WEIGHT HISTORY
 
-const profileWeights = JSON.parse(
+let updatedHistory = JSON.parse(
     localStorage.getItem("weightHistory")
 ) || [];
 
 const today = new Date().toLocaleDateString("en-GB");
 
-updatedHistory.push({
-    weight: profile.weight,
-    date: today
-});
+const lastRecord = updatedHistory[updatedHistory.length - 1];
+
+if (lastRecord && lastRecord.date === today) {
+
+    lastRecord.weight = profile.weight;
+
+} else {
+
+    updatedHistory.push({
+        weight: profile.weight,
+        date: today
+    });
+
+}
 
 localStorage.setItem(
     "weightHistory",
     JSON.stringify(updatedHistory)
 );
-// SYNC PROFILE WEIGHT WITH PROGRESS
-
-let updatedHistory = JSON.parse(
-    localStorage.getItem("weightHistory")
-) || [];
-if (weights.length === 0) {
-
-    const today = new Date().toLocaleDateString("en-GB");
-
-    profileWeights.push({
-        weight: updatedHistoryt,
-        date: today
-    });
-
-    localStorage.setItem(
-        "weightHistory",
-        JSON.stringify(updatedHistory)
-    );
-}
-        document.getElementById("profileMessage").textContent =
-            "Your profile has been saved successfully!";
-
     });
 }
 
