@@ -73,6 +73,8 @@ if (profileForm) {
         };
 
         localStorage.setItem("userProfile", JSON.stringify(profile));
+        document.getElementById("profileMessage").textContent =
+    "Profile saved successfully!";
        // UPDATE WEIGHT HISTORY
 
 let updatedHistory = JSON.parse(
