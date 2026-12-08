@@ -1188,16 +1188,42 @@ let weightChart = null;
 
         weightHistory.innerHTML = "<h3>Recorded Weights</h3>";
 
-        weights.slice().reverse().forEach(record => {
+      weights.slice().reverse().forEach((record, index) => {
 
-            const item = document.createElement("p");
+    const item = document.createElement("div");
+    item.className = "weight-history-item";
 
-            item.textContent =
-                record.date + " — " + record.weight + " kg";
+    const text = document.createElement("span");
 
-            weightHistory.appendChild(item);
+    text.textContent =
+        record.date + " — " + record.weight + " kg";
 
-        });
+    const removeButton = document.createElement("button");
+
+    removeButton.textContent = "Remove";
+    removeButton.className = "remove-weight";
+
+    removeButton.addEventListener("click", function() {
+
+        const actualIndex = weights.length - 1 - index;
+
+        weights.splice(actualIndex, 1);
+
+        localStorage.setItem(
+            "weightHistory",
+            JSON.stringify(weights)
+        );
+
+        updateProgress();
+
+    });
+
+    item.appendChild(text);
+    item.appendChild(removeButton);
+
+    weightHistory.appendChild(item);
+
+});
         // WEIGHT CHART
 
 const chartCanvas = document.getElementById("weightChart");
