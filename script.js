@@ -1161,6 +1161,24 @@ if (weightForm) {
     const weightHistory = document.getElementById("weightHistory");
 
     let weights = JSON.parse(localStorage.getItem("weightHistory")) || [];
+    // LOAD INITIAL WEIGHT FROM PROFILE
+
+const savedProfile = JSON.parse(
+    localStorage.getItem("userProfile")
+);
+
+if (weights.length === 0 && savedProfile && savedProfile.weight) {
+
+    weights.push({
+        weight: Number(savedProfile.weight),
+        date: new Date().toLocaleDateString("en-GB")
+    });
+
+    localStorage.setItem(
+        "weightHistory",
+        JSON.stringify(weights)
+    );
+}
 let weightChart = null;
     function updateProgress() {
 
