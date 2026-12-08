@@ -1396,7 +1396,20 @@ if (chartCanvas && typeof Chart !== "undefined") {
         });
 
         localStorage.setItem("weightHistory", JSON.stringify(weights));
+// UPDATE PROFILE WEIGHT
 
+const savedProfile = JSON.parse(
+    localStorage.getItem("userProfile")
+);
+
+if (savedProfile) {
+    savedProfile.weight = weight;
+
+    localStorage.setItem(
+        "userProfile",
+        JSON.stringify(savedProfile)
+    );
+}
         weightInput.value = "";
 
         updateProgress();
