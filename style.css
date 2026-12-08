@@ -1215,3 +1215,9 @@ html[dir="rtl"] .language-switch {
 .nav-links a:hover {
     color: #789477;
 }
+.nav-links a.active {
+    color: #789477;
+    font-weight: 700;
+    border-bottom: 2px solid #789477;
+    padding-bottom: 5px;
+}
