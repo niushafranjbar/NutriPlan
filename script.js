@@ -1255,12 +1255,21 @@ let weightChart = null;
 
     return;
 }
-        const firstWeight = weights[0].weight;
-        const latestWeight = weights[weights.length - 1].weight;
-        const change = latestWeight - firstWeight;
+       const firstWeight = weights[0].weight;
 
-        currentWeight.textContent = latestWeight + " kg";
-        startingWeight.textContent = firstWeight + " kg";
+const currentProfile = JSON.parse(
+    localStorage.getItem("userProfile")
+);
+
+const currentWeightValue =
+    currentProfile && Number(currentProfile.weight) > 0
+        ? Number(currentProfile.weight)
+        : weights[weights.length - 1].weight;
+
+const change = currentWeightValue - firstWeight;
+
+currentWeight.textContent = currentWeightValue + " kg";
+startingWeight.textContent = firstWeight + " kg";
 
         weightChange.textContent =
             (change > 0 ? "+" : "") + change.toFixed(1) + " kg";
