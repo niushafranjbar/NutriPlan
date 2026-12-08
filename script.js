@@ -1161,7 +1161,7 @@ if (weightForm) {
     const weightHistory = document.getElementById("weightHistory");
 
     let weights = JSON.parse(localStorage.getItem("weightHistory")) || [];
-
+let weightChart = null;
     function updateProgress() {
 
         const currentWeight = document.getElementById("currentWeight");
@@ -1198,6 +1198,48 @@ if (weightForm) {
             weightHistory.appendChild(item);
 
         });
+        // WEIGHT CHART
+
+const chartCanvas = document.getElementById("weightChart");
+
+if (chartCanvas && typeof Chart !== "undefined") {
+
+    if (weightChart) {
+        weightChart.destroy();
+    }
+
+    weightChart = new Chart(chartCanvas, {
+        type: "line",
+
+        data: {
+            labels: weights.map(record => record.date),
+
+            datasets: [{
+                label: "Weight (kg)",
+                data: weights.map(record => record.weight),
+                borderColor: "#789477",
+                backgroundColor: "rgba(120, 148, 119, 0.15)",
+                borderWidth: 3,
+                tension: 0.3,
+                fill: true
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    title: {
+                        display: true,
+                        text: "Weight (kg)"
+                    }
+                }
+            }
+        }
+    });
+}
     }
 
     weightForm.addEventListener("submit", function(event) {
