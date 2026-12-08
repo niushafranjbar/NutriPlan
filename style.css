@@ -1649,6 +1649,30 @@ html[dir="rtl"] .language-switch {
     margin-right: auto;
     text-align: left;
 }
+.weight-history-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 12px auto;
+}
+
+.remove-weight {
+    background-color: #e8eee5;
+    color: #789477;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    width: auto;
+    transition: 0.2s;
+}
+
+.remove-weight:hover {
+    background-color: #789477;
+    color: white;
+}
 
 #weightForm .form-group {
     text-align: left;
