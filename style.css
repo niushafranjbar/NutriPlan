@@ -1221,3 +1221,178 @@ html[dir="rtl"] .language-switch {
     border-bottom: 2px solid #789477;
     padding-bottom: 5px;
 }
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+/* TABLET */
+
+@media (max-width: 800px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 15px 20px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .nav-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 6%;
+        gap: 35px;
+    }
+
+    .hero-content,
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-image img {
+        width: 100%;
+        max-width: 500px;
+        height: 300px;
+        object-fit: cover;
+    }
+
+    .feature-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .meal-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .meal-container {
+        grid-template-columns: 1fr;
+    }
+
+    .recipes-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calculator-container {
+        width: 90%;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 18px 4%;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 12px 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-buttons a {
+        font-size: 13px;
+        padding: 9px 14px;
+    }
+
+    .hero {
+        padding: 35px 5%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-image img {
+        height: 220px;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+        padding: 0 5%;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .meal-summary,
+    .meal-container {
+        grid-template-columns: 1fr;
+    }
+
+    .recipes-container {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-container {
+        width: 95%;
+        padding: 20px 15px;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        max-width: 100%;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    footer {
+        padding: 30px 15px;
+    }
+
+}
+
