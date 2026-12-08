@@ -1449,4 +1449,14 @@ if (profileIcon && profileDropdown) {
 
     });
 }
+document.addEventListener("click", function(event) {
+
+    if (
+        !profileIcon.contains(event.target) &&
+        !profileDropdown.contains(event.target)
+    ) {
+        profileDropdown.classList.remove("show");
+    }
+
+});
 
