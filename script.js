@@ -26,7 +26,7 @@ if (profileForm) {
 
     if (existingProfile) {
         const profile = JSON.parse(existingProfile);
-
+document.getElementById("name").value = profile.name || "";
         document.getElementById("age").value = profile.age;
         document.getElementById("gender").value = profile.gender;
         document.getElementById("height").value = profile.height;
