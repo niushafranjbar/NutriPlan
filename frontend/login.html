@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | NutriPlan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                Nutri<span>Plan</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="calculator.html">Calorie Calculator</a>
+                <a href="recipes.html">Healthy Recipes</a>
+                <a href="meal-planner.html">Meal Planner</a>
+                <a href="restaurants.html">Restaurant Finder</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>Welcome Back</h1>
+            <p class="auth-subtitle">Log in to your NutriPlan account</p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword"
+                        placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Log In
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="#signup">Sign Up</a>
+            </p>
+
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <h2 id="signup">Create Account</h2>
+            <p class="auth-subtitle">Join NutriPlan today</p>
+
+            <form id="signupForm">
+
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName"
+                        placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword"
+                        placeholder="Create a password" required>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="#">Log In</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
