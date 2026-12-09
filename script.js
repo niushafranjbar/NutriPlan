@@ -64,6 +64,8 @@ if (profileForm) {
         }
 
         const profile = {
+             name:
+            document.getElementById("name").value,
             age: age,
             gender: document.getElementById("gender").value,
             height: height,
