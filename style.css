@@ -1749,11 +1749,33 @@ html[dir="rtl"] .language-switch {
 .profile-dropdown p {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     color: #666F66;
     margin: 13px 0;
     font-size: 13px;
 }
 
+.profile-info .profile-name {
+    display: block;
+    text-align: center;
+    color: #252A28;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+
+.profile-value {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #252A28;
+    font-weight: 600;
+}
+
+.profile-value small {
+    font-size: 11px;
+    color: #789477;
+}
 .profile-dropdown span {
     color: #252A28;
     font-weight: 600;
