@@ -20,91 +20,142 @@ const profileForm = document.getElementById("profileForm");
 
 if (profileForm) {
 
-    // LOAD SAVED PROFILE
+    const token = localStorage.getItem("authToken");
+    const message = document.getElementById("profileMessage");
 
-    const existingProfile = localStorage.getItem("userProfile");
+    // LOAD PROFILE FROM BACKEND
 
-    if (existingProfile) {
-        const profile = JSON.parse(existingProfile);
-document.getElementById("name").value = profile.name || "";
-        document.getElementById("age").value = profile.age;
-        document.getElementById("gender").value = profile.gender;
-        document.getElementById("height").value = profile.height;
-        document.getElementById("weight").value = profile.weight;
-        document.getElementById("activity").value = profile.activity;
-        document.getElementById("goal").value = profile.goal;
+    async function loadProfile() {
+
+        if (!token) {
+            message.textContent = "Please log in first.";
+            return;
+        }
+
+        try {
+            const response = await fetch("http://127.0.0.1:8000/api/profile/", {
+                method: "GET",
+                headers: {
+                    "Authorization": "Token " + token
+                }
+            });
+
+            if (!response.ok) {
+                message.textContent = "Could not load profile.";
+                console.error("Profile GET error:", await response.text());
+                return;
+            }
+
+            const profile = await response.json();
+
+            document.getElementById("name").value = profile.name || "";
+            document.getElementById("age").value = profile.age ?? "";
+            document.getElementById("gender").value = profile.gender || "";
+            document.getElementById("height").value = profile.height ?? "";
+            document.getElementById("weight").value = profile.weight ?? "";
+            document.getElementById("activity").value = profile.activity || "";
+            document.getElementById("goal").value = profile.goal || "";
+
+            localStorage.setItem("userProfile", JSON.stringify(profile));
+
+        } catch (error) {
+            message.textContent = "Could not connect to the server.";
+            console.error("Profile loading error:", error);
+        }
     }
 
-    // SAVE PROFILE
+    loadProfile();
 
-    profileForm.addEventListener("submit", function(event) {
+   // SAVE PROFILE TO BACKEND
 
-        event.preventDefault();
+profileForm.addEventListener("submit", async function(event) {
 
-        const age = Number(document.getElementById("age").value);
-        const height = Number(document.getElementById("height").value);
-        const weight = Number(document.getElementById("weight").value);
+    event.preventDefault();
 
-        if (age < 18 || age > 120) {
-            document.getElementById("profileMessage").textContent =
-                "You must be between 18 and 120 years old.";
+    if (!token) {
+        message.textContent = "Please log in first.";
+        return;
+    }
+
+    const age = Number(document.getElementById("age").value);
+    const height = Number(document.getElementById("height").value);
+    const weight = Number(document.getElementById("weight").value);
+
+    if (age < 18 || age > 120) {
+        message.textContent = "You must be between 18 and 120 years old.";
+        return;
+    }
+
+    if (height < 100 || height > 250) {
+        message.textContent = "Height must be between 100 and 250 cm.";
+        return;
+    }
+
+    if (weight < 25 || weight > 300) {
+        message.textContent = "Weight must be between 25 and 300 kg.";
+        return;
+    }
+
+    const profile = {
+        name: document.getElementById("name").value.trim(),
+        age: age,
+        gender: document.getElementById("gender").value,
+        height: height,
+        weight: weight,
+        activity: document.getElementById("activity").value,
+        goal: document.getElementById("goal").value
+    };
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/api/profile/", {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Token " + token
+            },
+            body: JSON.stringify(profile)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            message.textContent = "Could not save profile.";
+            console.error("Profile PUT error:", data);
             return;
         }
 
-        if (height < 100 || height > 250) {
-            document.getElementById("profileMessage").textContent =
-                "Height must be between 100 and 250 cm.";
-            return;
+        localStorage.setItem("userProfile", JSON.stringify(data));
+
+        // UPDATE WEIGHT HISTORY
+
+        let updatedHistory = JSON.parse(
+            localStorage.getItem("weightHistory")
+        ) || [];
+
+        const today = new Date().toLocaleDateString("en-GB");
+        const lastRecord = updatedHistory[updatedHistory.length - 1];
+
+        if (lastRecord && lastRecord.date === today) {
+            lastRecord.weight = profile.weight;
+        } else {
+            updatedHistory.push({
+                weight: profile.weight,
+                date: today
+            });
         }
 
-        if (weight < 25 || weight > 300) {
-            document.getElementById("profileMessage").textContent =
-                "Weight must be between 25 and 300 kg.";
-            return;
-        }
+        localStorage.setItem(
+            "weightHistory",
+            JSON.stringify(updatedHistory)
+        );
 
-        const profile = {
-            name:
-            document.getElementById("name").value,
-            age: age,
-            gender: document.getElementById("gender").value, 
-            height: height,
-            weight: weight,
-            activity: document.getElementById("activity").value,
-            goal: document.getElementById("goal").value
-        };
+        message.textContent = "Profile saved successfully!";
 
-        localStorage.setItem("userProfile", JSON.stringify(profile));
-        document.getElementById("profileMessage").textContent =
-    "Profile saved successfully!";
-   // UPDATE WEIGHT HISTORY
-
-let updatedHistory = JSON.parse(
-    localStorage.getItem("weightHistory")
-) || [];
-
-const today = new Date().toLocaleDateString("en-GB");
-
-const lastRecord = updatedHistory[updatedHistory.length - 1];
-
-if (lastRecord && lastRecord.date === today) {
-
-    lastRecord.weight = profile.weight;
-
-} else {
-
-    updatedHistory.push({
-        weight: profile.weight,
-        date: today
-    });
-
-}
-
-localStorage.setItem(
-    "weightHistory",
-    JSON.stringify(updatedHistory)
-);
-    });
+    } catch (error) {
+        message.textContent = "Could not connect to the server.";
+        console.error("Profile saving error:", error);
+    }
+});
 }
 
 // BMI AND CALORIE CALCULATOR
@@ -113,40 +164,65 @@ const calculatorContent = document.getElementById("calculatorContent");
 
 if (calculatorContent) {
 
-    const savedProfile = localStorage.getItem("userProfile");
     const message = document.getElementById("calculatorMessage");
+    const token = localStorage.getItem("authToken");
 
-    if (!savedProfile) {
+    async function calculateCalories() {
 
-        message.textContent = "Please create your profile first.";
-        calculatorContent.style.display = "none";
-
-    } else {
-
-        const profile = JSON.parse(savedProfile);
-
-        const age = Number(profile.age);
-        const height = Number(profile.height);
-        const weight = Number(profile.weight);
-        const activity = Number(profile.activity);
-
-        const gender = profile.gender;
-        const goal = profile.goal;
-
-        if (
-            !age || !height || !weight ||
-            !activity || !gender || !goal ||
-            age < 18 || age > 120 ||
-            height < 100 || height > 250 ||
-            weight < 25 || weight > 300
-        ) {
-
-            message.textContent =
-                "Your profile information is incomplete or invalid. Please edit your profile.";
-
+        if (!token) {
+            message.textContent = "Please log in first.";
             calculatorContent.style.display = "none";
+            return;
+        }
 
-        } else {
+        try {
+
+            const response = await fetch(
+                "http://127.0.0.1:8000/api/profile/",
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Token " + token
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                message.textContent = "Could not load your profile.";
+                calculatorContent.style.display = "none";
+                return;
+            }
+
+            const profile = await response.json();
+
+            // UPDATE LOCAL PROFILE
+
+            localStorage.setItem(
+                "userProfile",
+                JSON.stringify(profile)
+            );
+
+            const age = Number(profile.age);
+            const height = Number(profile.height);
+            const weight = Number(profile.weight);
+            const activity = Number(profile.activity);
+
+            const gender = profile.gender;
+            const goal = profile.goal;
+
+            if (
+                !age || !height || !weight ||
+                !activity || !gender || !goal ||
+                age < 18 || age > 120 ||
+                height < 100 || height > 250 ||
+                weight < 25 || weight > 300
+            ) {
+                message.textContent =
+                    "Your profile information is incomplete or invalid. Please edit your profile.";
+
+                calculatorContent.style.display = "none";
+                return;
+            }
 
             // BMI CALCULATION
 
@@ -181,45 +257,42 @@ if (calculatorContent) {
 
             // DAILY CALORIE TARGET
 
-          // DAILY CALORIE TARGET
+            let calorieTarget;
 
-let calorieTarget;
+            if (goal === "lose") {
+                calorieTarget = tdee * 0.85;
+            } else if (goal === "gain") {
+                calorieTarget = tdee * 1.10;
+            } else {
+                calorieTarget = tdee;
+            }
 
-if (goal === "lose") {
-    calorieTarget = tdee * 0.85;
-} else if (goal === "gain") {
-    calorieTarget = tdee * 1.10;
-} else {
-    calorieTarget = tdee;
-}
+            // GOAL MESSAGES
 
+            const goalMessages = {
+                lose: {
+                    en: "Your goal is weight loss.",
+                    fa: "هدف شما کاهش وزن است."
+                },
+                maintain: {
+                    en: "Your goal is to maintain your weight.",
+                    fa: "هدف شما حفظ وزن فعلی است."
+                },
+                gain: {
+                    en: "Your goal is weight gain.",
+                    fa: "هدف شما افزایش وزن است."
+                }
+            };
 
-// GOAL MESSAGES
+            const goalMessage = document.getElementById("goalMessage");
+            const selectedGoal = goalMessages[goal];
 
-const goalMessages = {
-    lose: {
-        en: "Your goal is weight loss.",
-        fa: "هدف شما کاهش وزن است."
-    },
-    maintain: {
-        en: "Your goal is to maintain your weight.",
-        fa: "هدف شما حفظ وزن فعلی است."
-    },
-    gain: {
-        en: "Your goal is weight gain.",
-        fa: "هدف شما افزایش وزن است."
-    }
-};
+            if (selectedGoal && goalMessage) {
+                goalMessage.dataset.en = selectedGoal.en;
+                goalMessage.dataset.fa = selectedGoal.fa;
+                goalMessage.textContent = selectedGoal.en;
+            }
 
-const goalMessage = document.getElementById("goalMessage");
-const selectedGoal = goalMessages[goal];
-
-if (selectedGoal && goalMessage) {
-    goalMessage.dataset.en = selectedGoal.en;
-    goalMessage.dataset.fa = selectedGoal.fa;
-
-    goalMessage.textContent = selectedGoal.en;
-}
             // DISPLAY RESULTS
 
             document.getElementById("bmiResult").textContent =
@@ -237,9 +310,21 @@ if (selectedGoal && goalMessage) {
             document.getElementById("targetResult").textContent =
                 Math.round(calorieTarget);
 
+            calculatorContent.style.display = "block";
+            message.textContent = "";
+
+        } catch (error) {
+
+            message.textContent = "Could not connect to the server.";
+            calculatorContent.style.display = "none";
+
+            console.error("Calculator error:", error);
         }
     }
+
+    calculateCalories();
 }
+
 // MEAL PLANNER + FOOD DATABASE
 
 const mealContainer = document.querySelector(".meal-container");
@@ -293,43 +378,183 @@ if (mealContainer) {
             ? Math.round(dailyGoal - totalCalories)
             : "--";
     }
+  // BACKEND CONNECTION
+
+    const API_URL = "http://127.0.0.1:8000/api/meals/";
+
+    function getAuthHeaders() {
+        const token = localStorage.getItem("authToken");
+
+        return {
+            "Content-Type": "application/json",
+            "Authorization": "Token " + token
+        };
+    }
+
+    function getTodayDate() {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    // LOAD SAVED MEALS
+
+    async function loadMeals() {
+        try {
+            const response = await fetch(API_URL, {
+                method: "GET",
+                headers: getAuthHeaders()
+            });
+
+            if (!response.ok) {
+                throw new Error("Could not load meals.");
+            }
+
+            const meals = await response.json();
+
+            document.querySelectorAll(".food-list").forEach(list => {
+                list.innerHTML = "";
+            });
+
+            totalCalories = 0;
+
+            meals
+                .filter(meal => meal.date === getTodayDate())
+                .forEach(meal => {
+                    renderSavedMeal(meal);
+                });
+
+            updateCalories();
+
+        } catch (error) {
+            console.error("Meal loading error:", error);
+        }
+    }
+
+    // DISPLAY SAVED MEAL
+
+    function renderSavedMeal(meal) {
+        const mealCard = Array.from(
+            document.querySelectorAll(".meal-card")
+        ).find(card => {
+            return card.querySelector("h2").textContent.trim()
+                === meal.meal_type;
+        });
+
+        if (!mealCard) return;
+
+        const item = document.createElement("li");
+        item.className = "meal-food-item";
+
+        const foodInfo = document.createElement("span");
+
+        foodInfo.textContent =
+            meal.food_name + " - " +
+            (meal.serving || "") + " - " +
+            meal.calories + " kcal";
+
+        const removeButton = document.createElement("button");
+
+        removeButton.textContent = "Remove";
+        removeButton.type = "button";
+        removeButton.className = "remove-food";
+
+        removeButton.addEventListener("click", async function() {
+            try {
+                const response = await fetch(API_URL + meal.id + "/", {
+                    method: "DELETE",
+                    headers: getAuthHeaders()
+                });
+
+                if (!response.ok) {
+                    throw new Error("Could not delete meal.");
+                }
+
+                item.remove();
+                totalCalories -= Number(meal.calories);
+                updateCalories();
+
+            } catch (error) {
+                alert("Could not remove this food.");
+                console.error(error);
+            }
+        });
+
+        item.appendChild(foodInfo);
+        item.appendChild(removeButton);
+
+        mealCard.querySelector(".food-list").appendChild(item);
+
+        totalCalories += Number(meal.calories);
+    }
+
 
 
     // MANUAL FOOD ENTRY
 
     document.querySelectorAll(".add-meal").forEach(button => {
 
-        button.addEventListener("click", function() {
+    button.addEventListener("click", async function() {
 
-            const card = button.closest(".meal-card");
+        const card = button.closest(".meal-card");
 
-            const nameInput = card.querySelector(".food-name");
-            const caloriesInput = card.querySelector(".food-calories");
+        const nameInput = card.querySelector(".food-name");
+        const caloriesInput = card.querySelector(".food-calories");
 
-            const foodName = nameInput.value.trim();
-            const calories = Number(caloriesInput.value);
+        const foodName = nameInput.value.trim();
+        const calories = Number(caloriesInput.value);
 
-            if (!foodName || !Number.isFinite(calories) || calories <= 0) {
-                alert("Please enter a food name and valid calories.");
-                return;
+        if (!foodName || !Number.isFinite(calories) || calories <= 0) {
+            alert("Please enter a food name and valid calories.");
+            return;
+        }
+
+        const mealName = card.querySelector("h2").textContent.trim();
+
+        const mealData = {
+            food_name: foodName,
+            meal_type: mealName,
+            serving: "Manual entry",
+            grams: null,
+            calories: calories,
+            protein: 0,
+            carbs: 0,
+            fat: 0,
+            fiber: 0,
+            date: getTodayDate()
+        };
+
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: getAuthHeaders(),
+                body: JSON.stringify(mealData)
+            });
+
+            if (!response.ok) {
+                const error = await response.json();
+                console.error(error);
+                throw new Error("Could not save manual food.");
             }
 
-            const list = card.querySelector(".food-list");
-            const item = document.createElement("li");
+            const savedMeal = await response.json();
 
-            item.textContent = foodName + " - " + calories + " kcal";
-
-            list.appendChild(item);
-
-            totalCalories += calories;
-            updateCalories();
+            renderSavedMeal(savedMeal);
 
             nameInput.value = "";
             caloriesInput.value = "";
-        });
+
+        } catch (error) {
+            alert("Food could not be saved.");
+            console.error(error);
+        }
+
     });
 
-
+});
     // FOOD DATABASE
     // Nutrition values are approximate per 100 grams.
 
@@ -771,50 +996,31 @@ if (mealContainer) {
 
     // ADD SELECTED FOOD TO MEAL
 
-function addFoodToMeal(mealCard, foodName, servingLabel, calories) {
+async function addFoodToMeal(mealCard, foodName, servingLabel, calories, mealData) {
 
-    const list = mealCard.querySelector(".food-list");
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: getAuthHeaders(),
+            body: JSON.stringify(mealData)
+        });
 
-    const item = document.createElement("li");
-    item.className = "meal-food-item";
+        if (!response.ok) {
+            throw new Error("Could not save food.");
+        }
 
-    const foodInfo = document.createElement("span");
+        const savedMeal = await response.json();
 
-    foodInfo.textContent =
-        foodName + " - " +
-        servingLabel + " - " +
-        calories + " kcal";
+        renderSavedMeal(savedMeal);
 
-    const removeButton = document.createElement("button");
-
-    removeButton.textContent = "Remove";
-    removeButton.type = "button";
-    removeButton.className = "remove-food";
-
-    removeButton.addEventListener("click", function() {
-
-        totalCalories -= calories;
-
-        item.remove();
-
-        updateCalories();
-
-    });
-
-    item.appendChild(foodInfo);
-    item.appendChild(removeButton);
-
-    list.appendChild(item);
-
-    totalCalories += calories;
-
-    updateCalories();
+    } catch (error) {
+        alert("Food could not be saved.");
+        console.error(error);
+    }
 }
-
-
 // ADD FOOD FROM DATABASE
 
-addSelectedFood.addEventListener("click", function() {
+addSelectedFood.addEventListener("click", async function() {
 
     if (!selectedFood || !servingSize.value) {
         return;
@@ -822,15 +1028,18 @@ addSelectedFood.addEventListener("click", function() {
 
     const grams = Number(servingSize.value);
     const factor = grams / 100;
-    const calories = Math.round(selectedFood.calories * factor);
+
+    const calories = Number((selectedFood.calories * factor).toFixed(2));
+    const protein = Number((selectedFood.protein * factor).toFixed(2));
+    const carbs = Number((selectedFood.carbs * factor).toFixed(2));
+    const fat = Number((selectedFood.fat * factor).toFixed(2));
+    const fiber = Number((selectedFood.fiber * factor).toFixed(2));
 
     const mealName = targetMeal.value;
 
     const mealCard = Array.from(
         document.querySelectorAll(".meal-card")
-    ).find(card => {
-        return card.querySelector("h2").textContent.trim() === mealName;
-    });
+    ).find(card => card.querySelector("h2").textContent.trim() === mealName);
 
     if (!mealCard) {
         alert("Meal section not found.");
@@ -840,12 +1049,40 @@ addSelectedFood.addEventListener("click", function() {
     const servingLabel =
         servingSize.options[servingSize.selectedIndex].textContent;
 
-    addFoodToMeal(
-        mealCard,
-        selectedFood.name,
-        servingLabel,
-        calories
-    );
+    const mealData = {
+        food_name: selectedFood.name,
+        meal_type: mealName,
+        serving: servingLabel,
+        grams: grams,
+        calories: calories,
+        protein: protein,
+        carbs: carbs,
+        fat: fat,
+        fiber: fiber,
+        date: getTodayDate()
+    };
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: getAuthHeaders(),
+            body: JSON.stringify(mealData)
+        });
+
+        if (!response.ok) {
+            const error = await response.json();
+            console.error(error);
+            throw new Error("Could not save food.");
+        }
+
+        const savedMeal = await response.json();
+
+        renderSavedMeal(savedMeal);
+
+    } catch (error) {
+        alert("Food could not be saved. Check your login and backend server.");
+        console.error(error);
+    }
 
 });
 
@@ -873,10 +1110,11 @@ addSelectedFood.addEventListener("click", function() {
         });
     });
 
+foodSearch.addEventListener("input", displayFoods);
 
-    foodSearch.addEventListener("input", displayFoods);
+displayFoods();
 
-    displayFoods();
+loadMeals();
 
 }
 
@@ -1136,45 +1374,99 @@ if (languageToggle) {
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
-    loginForm.addEventListener("submit", function(event) {
+    loginForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
         const email = document.getElementById("loginEmail").value.trim();
         const password = document.getElementById("loginPassword").value;
 
-        if (email === "" || password === "") {
+        if (!email || !password) {
             alert("Please fill in all fields.");
             return;
         }
 
-        alert("Login form submitted successfully!");
+        try {
+            const response = await fetch("http://127.0.0.1:8000/api/login/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: email,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                alert("Invalid email or password.");
+                return;
+            }
+
+            localStorage.setItem("authToken", data.token);
+            alert("Login successful!");
+
+        } catch (error) {
+            alert("Could not connect to the server.");
+            console.error(error);
+        }
     });
 }
-
-
 // SIGN UP FORM
 
 const signupForm = document.getElementById("signupForm");
 
 if (signupForm) {
-    signupForm.addEventListener("submit", function(event) {
+    signupForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
         const name = document.getElementById("signupName").value.trim();
+        const username = document.getElementById("signupUsername").value.trim();
         const email = document.getElementById("signupEmail").value.trim();
         const password = document.getElementById("signupPassword").value;
+        const message = document.getElementById("signupMessage");
 
-        if (name === "" || email === "" || password === "") {
-            alert("Please fill in all fields.");
+        if (!name || !username || !email || !password) {
+            message.textContent = "Please fill in all fields.";
             return;
         }
 
         if (password.length < 8) {
-            alert("Password must contain at least 8 characters.");
+            message.textContent = "Password must contain at least 8 characters.";
             return;
         }
+console.log("Username being sent:", username);
+        try {
+            const response = await fetch("http://127.0.0.1:8000/api/register/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+              body: JSON.stringify({
+    username: username,
+    name: name,
+    email: email,
+    password: password
+})
+            });
 
-        alert("Your account has been created successfully!");
+            const data = await response.json();
+
+            if (!response.ok) {
+                message.textContent = JSON.stringify(data);
+                return;
+            }
+
+            localStorage.setItem("authToken", data.token);
+            localStorage.setItem("username", data.username);
+
+           message.textContent = "Account created successfully!";
+alert("Account created successfully!");
+        } catch (error) {
+            message.textContent = "Could not connect to the server.";
+            console.error(error);
+        }
     });
 }
 // PROGRESS PAGE
@@ -1472,4 +1764,4 @@ if (menuToggle && navbar) {
             ? "×"
             : "☰";
     });
-}
+} 
