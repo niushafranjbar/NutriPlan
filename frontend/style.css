@@ -4160,3 +4160,537 @@ section > h2 {
         min-height: 43px;
     }
 }
+/* =====================================================
+   NUTRIPLAN — COMPLETE DARK MODE
+   Applies to all pages and components
+===================================================== */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --np-green: #A8C9AE;
+    --np-green-2: #8DB69A;
+    --np-sage: #A2C6A7;
+    --np-accent: #9DBFA3;
+
+    --np-bg: #141B18;
+    --np-surface: #202B25;
+    --np-surface-soft: #29382F;
+
+    --np-text: #E8EEE9;
+    --np-muted: #AAB8AE;
+    --np-border: #39483E;
+
+    --np-danger: #E99B8C;
+
+    --np-shadow: 0 14px 38px rgba(0,0,0,.22);
+    --np-shadow-hover: 0 18px 42px rgba(0,0,0,.32);
+}
+
+/* GLOBAL */
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+    background: var(--np-bg) !important;
+    color: var(--np-text) !important;
+}
+
+html[data-theme="dark"] body {
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] main,
+html[data-theme="dark"] section:not(#about),
+html[data-theme="dark"] .profile-page,
+html[data-theme="dark"] .calculator-page,
+html[data-theme="dark"] .meal-page,
+html[data-theme="dark"] .recipes-page,
+html[data-theme="dark"] .restaurants-page {
+    background-color: var(--np-bg);
+}
+
+/* HEADER & NAVBAR */
+
+html[data-theme="dark"] header,
+html[data-theme="dark"] .auth-page header {
+    background: #1B2721 !important;
+    border-color: var(--np-border) !important;
+    box-shadow: 0 4px 18px rgba(0,0,0,.2);
+}
+
+html[data-theme="dark"] .logo,
+html[data-theme="dark"] .nav-links a,
+html[data-theme="dark"] .login,
+html[data-theme="dark"] .menu-toggle {
+    color: #DDEBE0 !important;
+}
+
+html[data-theme="dark"] .logo span {
+    color: var(--np-sage) !important;
+}
+
+html[data-theme="dark"] .nav-links a:hover,
+html[data-theme="dark"] .nav-links a.active {
+    color: #A8C9AE !important;
+}
+
+html[data-theme="dark"] .nav-links a {
+    border-color: var(--np-border);
+}
+
+/* HOME PAGE */
+
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .features h2 {
+    color: #DCEADF !important;
+}
+
+html[data-theme="dark"] .hero h1 span,
+html[data-theme="dark"] .tagline {
+    color: #A8C9AE !important;
+}
+
+html[data-theme="dark"] .hero p,
+html[data-theme="dark"] .description,
+html[data-theme="dark"] .section-description {
+    color: var(--np-muted) !important;
+}
+
+html[data-theme="dark"] .features,
+html[data-theme="dark"] footer {
+    background: #1B2721 !important;
+}
+
+html[data-theme="dark"] .feature-card {
+    background: var(--np-surface) !important;
+    color: var(--np-text) !important;
+    border-color: var(--np-border) !important;
+    box-shadow: var(--np-shadow);
+}
+
+html[data-theme="dark"] .feature-card::before {
+    background: var(--np-surface-soft);
+    color: var(--np-sage);
+}
+
+html[data-theme="dark"] .feature-card h3 {
+    color: #C8E0CC !important;
+}
+
+html[data-theme="dark"] .feature-card p {
+    color: var(--np-muted) !important;
+}
+
+/* ABOUT */
+
+html[data-theme="dark"] #about {
+    background: #101A15 !important;
+    color: #E8EEE9 !important;
+}
+
+html[data-theme="dark"] #about h2,
+html[data-theme="dark"] #about h3,
+html[data-theme="dark"] #about p {
+    color: #E0EBE2 !important;
+}
+
+html[data-theme="dark"] .team-members p {
+    border-color: #405348;
+}
+
+/* GENERAL CARDS */
+
+html[data-theme="dark"] .calculator-container,
+html[data-theme="dark"] .profile-container,
+html[data-theme="dark"] .food-database,
+html[data-theme="dark"] .food-details,
+html[data-theme="dark"] .healthy-recipes,
+html[data-theme="dark"] .weight-section,
+html[data-theme="dark"] .weight-chart,
+html[data-theme="dark"] .auth-card,
+html[data-theme="dark"] .recipe-card,
+html[data-theme="dark"] .restaurant-card,
+html[data-theme="dark"] .meal-card,
+html[data-theme="dark"] .progress-card,
+html[data-theme="dark"] .education-card,
+html[data-theme="dark"] .food-item {
+    background: var(--np-surface) !important;
+    color: var(--np-text) !important;
+    border-color: var(--np-border) !important;
+    box-shadow: var(--np-shadow);
+}
+
+/* HEADINGS */
+
+html[data-theme="dark"] .profile-container h2,
+html[data-theme="dark"] .calculator-container h1,
+html[data-theme="dark"] .meal-page h1,
+html[data-theme="dark"] .recipes-page h1,
+html[data-theme="dark"] .restaurants-page h1,
+html[data-theme="dark"] .progress-header h1,
+html[data-theme="dark"] .food-database h2,
+html[data-theme="dark"] .food-details h2,
+html[data-theme="dark"] .healthy-recipes h2,
+html[data-theme="dark"] .recipe-card h2,
+html[data-theme="dark"] .recipe-card h3,
+html[data-theme="dark"] .restaurant-card h2,
+html[data-theme="dark"] .meal-card h2,
+html[data-theme="dark"] .weight-section h2,
+html[data-theme="dark"] .weight-chart h2,
+html[data-theme="dark"] .education-card h4 {
+    color: #C9E0CE !important;
+}
+
+/* PARAGRAPHS */
+
+html[data-theme="dark"] .profile-container p,
+html[data-theme="dark"] .calculator-container > p,
+html[data-theme="dark"] .meal-page > p,
+html[data-theme="dark"] .recipes-page > p,
+html[data-theme="dark"] .restaurants-page > p,
+html[data-theme="dark"] .progress-header p,
+html[data-theme="dark"] .recipe-card p,
+html[data-theme="dark"] .restaurant-card p,
+html[data-theme="dark"] .education-card p,
+html[data-theme="dark"] .food-item p,
+html[data-theme="dark"] .auth-subtitle {
+    color: var(--np-muted) !important;
+}
+
+/* PAGE TITLE BANNERS */
+
+html[data-theme="dark"] .meal-page > h1,
+html[data-theme="dark"] .calculator-page > h1,
+html[data-theme="dark"] .recipes-page > h1,
+html[data-theme="dark"] .restaurants-page > h1,
+html[data-theme="dark"] .progress-header h1,
+html[data-theme="dark"] .profile-container > h2 {
+    background: linear-gradient(120deg, #203B2D, #365C43) !important;
+    color: #F0F6F0 !important;
+}
+
+/* FORMS */
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background: #18221C !important;
+    color: #E8EEE9 !important;
+    border-color: #46574A !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #829287 !important;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+    background: #202D24 !important;
+    border-color: #91B69A !important;
+    box-shadow: 0 0 0 4px rgba(145,182,154,.14) !important;
+}
+
+html[data-theme="dark"] label,
+html[data-theme="dark"] #profileForm label,
+html[data-theme="dark"] .form-group label {
+    color: #C6D8CA !important;
+}
+
+/* CALCULATOR */
+
+html[data-theme="dark"] .result-card {
+    background: #26342B !important;
+    border-color: var(--np-border) !important;
+}
+
+html[data-theme="dark"] .result-card h3,
+html[data-theme="dark"] .result-card span {
+    color: #B8C8BC !important;
+}
+
+html[data-theme="dark"] .result-card p {
+    color: #D9EBDD !important;
+}
+
+html[data-theme="dark"] .highlight-card {
+    background: #315B43 !important;
+}
+
+html[data-theme="dark"] .highlight-card h3,
+html[data-theme="dark"] .highlight-card p,
+html[data-theme="dark"] .highlight-card span {
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] #goalMessage {
+    background: #26372C !important;
+    color: #BBD6C0 !important;
+}
+
+html[data-theme="dark"] .body-education {
+    background: #202D24 !important;
+    border-color: var(--np-border) !important;
+}
+
+html[data-theme="dark"] .body-education h2 {
+    color: #C9E0CE !important;
+}
+
+html[data-theme="dark"] .education-card {
+    background: #29372E !important;
+    border-color: var(--np-border) !important;
+}
+
+html[data-theme="dark"] .education-card h3 {
+    color: #A8C9AE !important;
+}
+
+/* MEAL PLANNER */
+
+html[data-theme="dark"] .meal-hero {
+    background: linear-gradient(120deg, #183D35, #315B43) !important;
+}
+
+html[data-theme="dark"] .meal-summary,
+html[data-theme="dark"] .nutrition-goals {
+    background: linear-gradient(135deg, #202D24, #29392E) !important;
+    border-color: var(--np-border) !important;
+}
+
+html[data-theme="dark"] .meal-summary > div,
+html[data-theme="dark"] .nutrition-goal-card {
+    background: #1B2820 !important;
+    border-color: #394A3D !important;
+}
+
+html[data-theme="dark"] .meal-summary h3,
+html[data-theme="dark"] .nutrition-goal-card h3 {
+    color: #B7D3BD !important;
+}
+
+html[data-theme="dark"] .meal-summary p,
+html[data-theme="dark"] .nutrition-goal-card > p,
+html[data-theme="dark"] .nutrition-goals h2 {
+    color: #D8EADD !important;
+}
+
+html[data-theme="dark"] .nutrition-goals > p,
+html[data-theme="dark"] .nutrition-goal-card small {
+    color: #A6B9AA !important;
+}
+
+html[data-theme="dark"] .nutrition-goal-card small {
+    border-color: #39483D !important;
+}
+
+html[data-theme="dark"] .meal-food-item {
+    background: #29382F !important;
+    border-color: #425448 !important;
+    color: #E2ECE4 !important;
+}
+
+html[data-theme="dark"] .food-list {
+    color: #B9D3BE !important;
+}
+
+html[data-theme="dark"] .food-details {
+    background: #202D24 !important;
+}
+
+html[data-theme="dark"] #foodInformation {
+    color: var(--np-muted) !important;
+}
+
+html[data-theme="dark"] .healthy-recipes .recipe-card {
+    background: #29372E !important;
+    border-color: var(--np-border) !important;
+}
+
+/* FOOD DATABASE & RECIPES */
+
+html[data-theme="dark"] .food-item:hover,
+html[data-theme="dark"] .recipe-card:hover {
+    background: #2C3D32 !important;
+    border-color: #668B70 !important;
+}
+
+html[data-theme="dark"] .food-categories button {
+    background: #29382F !important;
+    color: #C8DFCC !important;
+    border-color: #46594A !important;
+}
+
+html[data-theme="dark"] .food-categories button:hover {
+    background: #42664B !important;
+    color: white !important;
+}
+
+/* RESTAURANTS */
+
+html[data-theme="dark"] .restaurant-filters select {
+    background: #202D24 !important;
+    color: #E8EEE9 !important;
+    border-color: var(--np-border) !important;
+}
+
+html[data-theme="dark"] #restaurantResults {
+    color: var(--np-muted) !important;
+}
+
+html[data-theme="dark"] #restaurantMap {
+    border-color: var(--np-border) !important;
+}
+
+/* PROGRESS */
+
+html[data-theme="dark"] .progress-card h3 {
+    color: #AEBEB1 !important;
+}
+
+html[data-theme="dark"] .progress-card p {
+    color: #CBE1CF !important;
+}
+
+html[data-theme="dark"] #weightHistory {
+    color: var(--np-muted) !important;
+}
+
+/* AUTHENTICATION */
+
+html[data-theme="dark"] .auth-page {
+    background: var(--np-bg) !important;
+}
+
+html[data-theme="dark"] .auth-card h1,
+html[data-theme="dark"] .auth-card h2 {
+    color: #D7E9DA !important;
+}
+
+html[data-theme="dark"] .auth-switch {
+    color: var(--np-muted) !important;
+}
+
+html[data-theme="dark"] .auth-switch a {
+    color: #A8C9AE !important;
+}
+
+/* PROFILE DROPDOWN */
+
+html[data-theme="dark"] .profile-icon {
+    background: #29382F !important;
+    color: #CBE0CE !important;
+    border-color: var(--np-border) !important;
+}
+
+html[data-theme="dark"] .profile-icon:hover {
+    background: #354A3B !important;
+}
+
+html[data-theme="dark"] .profile-dropdown {
+    background: #202D24 !important;
+    border-color: var(--np-border) !important;
+}
+
+html[data-theme="dark"] .profile-dropdown h3,
+html[data-theme="dark"] .profile-dropdown .profile-value {
+    color: #C9E0CE !important;
+}
+
+html[data-theme="dark"] .profile-dropdown p,
+html[data-theme="dark"] .profile-dropdown span {
+    color: #AAB8AE !important;
+}
+
+/* BUTTONS */
+
+html[data-theme="dark"] .signup,
+html[data-theme="dark"] .main-button,
+html[data-theme="dark"] .auth-button,
+html[data-theme="dark"] #profileForm button,
+html[data-theme="dark"] .meal-card button,
+html[data-theme="dark"] .restaurant-search button {
+    background: #426B4D !important;
+    color: #FFFFFF !important;
+    border-color: #547E5E !important;
+}
+
+html[data-theme="dark"] .signup:hover,
+html[data-theme="dark"] .main-button:hover,
+html[data-theme="dark"] .auth-button:hover,
+html[data-theme="dark"] #profileForm button:hover,
+html[data-theme="dark"] .meal-card button:hover,
+html[data-theme="dark"] .restaurant-search button:hover {
+    background: #527D5C !important;
+}
+
+html[data-theme="dark"] #languageToggle {
+    background: #29382F !important;
+    color: #C8DFCC !important;
+    border-color: #46594A !important;
+}
+
+html[data-theme="dark"] #languageToggle:hover {
+    background: #426B4D !important;
+    color: white !important;
+}
+
+/* SMALL DETAILS */
+
+html[data-theme="dark"] .profile-disclaimer {
+    background: #29382F !important;
+    color: #AAB8AE !important;
+}
+
+html[data-theme="dark"] .auth-divider {
+    color: #8E9D92 !important;
+}
+
+html[data-theme="dark"] .auth-divider::before,
+html[data-theme="dark"] .auth-divider::after {
+    background: var(--np-border) !important;
+}
+
+html[data-theme="dark"] .meal-food-item .remove-food {
+    background: #54332E !important;
+    color: #F0B5A9 !important;
+}
+
+html[data-theme="dark"] .meal-food-item .remove-food:hover {
+    background: #704039 !important;
+}
+
+html[data-theme="dark"] .copyright,
+html[data-theme="dark"] footer {
+    color: #AAB8AE !important;
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 768px) {
+    html[data-theme="dark"] .nav-links a {
+        border-color: #39483E !important;
+        color: #DDEBE0 !important;
+    }
+
+    html[data-theme="dark"] .nav-buttons {
+        border-color: var(--np-border);
+    }
+}
+
+/* CHART LEGEND / TABLES */
+
+html[data-theme="dark"] table {
+    color: var(--np-text);
+}
+
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+    border-color: var(--np-border);
+}
+
+html[data-theme="dark"] hr {
+    border-color: var(--np-border);
+}
+

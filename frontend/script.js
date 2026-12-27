@@ -2057,3 +2057,53 @@ if (logoutButton) {
 
     });
 }
+// ===============================
+// NUTRIPLAN — LIGHT / DARK MODE
+// ===============================
+
+(function () {
+    function initializeThemeToggle() {
+        const navbar = document.querySelector(".navbar");
+
+        if (!navbar || document.getElementById("themeToggle")) return;
+
+        const savedTheme = localStorage.getItem("nutriplanTheme") || "light";
+
+        document.documentElement.setAttribute("data-theme", savedTheme);
+
+        const toggle = document.createElement("button");
+        toggle.id = "themeToggle";
+        toggle.type = "button";
+        toggle.className = "theme-toggle";
+        toggle.setAttribute("aria-label", "Switch color theme");
+
+        function updateButton() {
+            const isDark =
+                document.documentElement.getAttribute("data-theme") === "dark";
+
+            toggle.textContent = isDark ? "☀️" : "🌙";
+            toggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+        }
+
+        toggle.addEventListener("click", function () {
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+            document.documentElement.setAttribute("data-theme", newTheme);
+            localStorage.setItem("nutriplanTheme", newTheme);
+
+            updateButton();
+        });
+
+        navbar.appendChild(toggle);
+        updateButton();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeThemeToggle);
+    } else {
+        initializeThemeToggle();
+    }
+})();
