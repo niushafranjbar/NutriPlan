@@ -331,6 +331,8 @@ const mealContainer = document.querySelector(".meal-container");
 
 if (mealContainer) {
 
+    // PROFILE AND DAILY CALORIE GOAL
+
     const savedProfile = localStorage.getItem("userProfile");
 
     let dailyGoal = 0;
@@ -362,23 +364,83 @@ if (mealContainer) {
         }
     }
 
+    // DAILY NUTRITION GOALS
+
+    let proteinGoal = 0;
+    let carbsGoal = 0;
+    let fatGoal = 0;
+    let fiberGoal = 0;
+
+    if (savedProfile && dailyGoal > 0) {
+        const profile = JSON.parse(savedProfile);
+        const weight = Number(profile.weight);
+
+        proteinGoal = Math.round(weight * 1.4);
+        fatGoal = Math.round((dailyGoal * 0.30) / 9);
+
+        carbsGoal = Math.max(0, Math.round(
+            (dailyGoal - proteinGoal * 4 - fatGoal * 9) / 4
+        ));
+
+        fiberGoal = Math.round(dailyGoal * 14 / 1000);
+    }
+
+    const proteinGoalElement = document.getElementById("proteinGoal");
+    const carbsGoalElement = document.getElementById("carbsGoal");
+    const fatGoalElement = document.getElementById("fatGoal");
+
+    if (proteinGoalElement) proteinGoalElement.textContent = proteinGoal || "--";
+    if (carbsGoalElement) carbsGoalElement.textContent = carbsGoal || "--";
+    if (fatGoalElement) fatGoalElement.textContent = fatGoal || "--";
+
+    // TOTAL NUTRIENTS
+
     let totalCalories = 0;
+    let totalProtein = 0;
+    let totalCarbs = 0;
+    let totalFat = 0;
+    let totalFiber = 0;
 
     const dailyGoalElement = document.getElementById("dailyGoal");
     const consumedElement = document.getElementById("caloriesConsumed");
     const remainingElement = document.getElementById("caloriesRemaining");
 
-    dailyGoalElement.textContent = dailyGoal || "--";
-    remainingElement.textContent = dailyGoal || "--";
+    if (dailyGoalElement) dailyGoalElement.textContent = dailyGoal || "--";
+    if (remainingElement) remainingElement.textContent = dailyGoal || "--";
+
+    // UPDATE CALORIES
 
     function updateCalories() {
-        consumedElement.textContent = Math.round(totalCalories);
+        if (consumedElement) {
+            consumedElement.textContent = Math.round(totalCalories);
+        }
 
-        remainingElement.textContent = dailyGoal
-            ? Math.round(dailyGoal - totalCalories)
-            : "--";
+        if (remainingElement) {
+            remainingElement.textContent = dailyGoal
+                ? Math.round(dailyGoal - totalCalories)
+                : "--";
+        }
     }
-  // BACKEND CONNECTION
+
+    // UPDATE NUTRITION PROGRESS
+
+    function updateNutrition() {
+        const elements = {
+            proteinConsumed: Math.round(totalProtein),
+            carbsConsumed: Math.round(totalCarbs),
+            fatConsumed: Math.round(totalFat),
+            proteinRemaining: proteinGoal - Math.round(totalProtein),
+            carbsRemaining: carbsGoal - Math.round(totalCarbs),
+            fatRemaining: fatGoal - Math.round(totalFat)
+        };
+
+        Object.entries(elements).forEach(([id, value]) => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = value;
+        });
+    }
+
+    // BACKEND CONNECTION
 
     const API_URL = "https://nutriplan-b88a.onrender.com/api/meals/";
 
@@ -398,40 +460,6 @@ if (mealContainer) {
         const day = String(today.getDate()).padStart(2, "0");
 
         return `${year}-${month}-${day}`;
-    }
-
-    // LOAD SAVED MEALS
-
-    async function loadMeals() {
-        try {
-            const response = await fetch(API_URL, {
-                method: "GET",
-                headers: getAuthHeaders()
-            });
-
-            if (!response.ok) {
-                throw new Error("Could not load meals.");
-            }
-
-            const meals = await response.json();
-
-            document.querySelectorAll(".food-list").forEach(list => {
-                list.innerHTML = "";
-            });
-
-            totalCalories = 0;
-
-            meals
-                .filter(meal => meal.date === getTodayDate())
-                .forEach(meal => {
-                    renderSavedMeal(meal);
-                });
-
-            updateCalories();
-
-        } catch (error) {
-            console.error("Meal loading error:", error);
-        }
     }
 
     // DISPLAY SAVED MEAL
@@ -474,8 +502,15 @@ if (mealContainer) {
                 }
 
                 item.remove();
-                totalCalories -= Number(meal.calories);
+
+                totalCalories -= Number(meal.calories || 0);
+                totalProtein -= Number(meal.protein || 0);
+                totalCarbs -= Number(meal.carbs || 0);
+                totalFat -= Number(meal.fat || 0);
+                totalFiber -= Number(meal.fiber || 0);
+
                 updateCalories();
+                updateNutrition();
 
             } catch (error) {
                 alert("Could not remove this food.");
@@ -488,78 +523,117 @@ if (mealContainer) {
 
         mealCard.querySelector(".food-list").appendChild(item);
 
-        totalCalories += Number(meal.calories);
+        totalCalories += Number(meal.calories || 0);
+        totalProtein += Number(meal.protein || 0);
+        totalCarbs += Number(meal.carbs || 0);
+        totalFat += Number(meal.fat || 0);
+        totalFiber += Number(meal.fiber || 0);
+
+        updateCalories();
+        updateNutrition();
     }
 
+    // LOAD SAVED MEALS
 
+    async function loadMeals() {
+        try {
+            const response = await fetch(API_URL, {
+                method: "GET",
+                headers: getAuthHeaders()
+            });
+
+            if (!response.ok) {
+                throw new Error("Could not load meals.");
+            }
+
+            const meals = await response.json();
+
+            document.querySelectorAll(".food-list").forEach(list => {
+                list.innerHTML = "";
+            });
+
+            totalCalories = 0;
+            totalProtein = 0;
+            totalCarbs = 0;
+            totalFat = 0;
+            totalFiber = 0;
+
+            meals
+                .filter(meal => meal.date === getTodayDate())
+                .forEach(meal => renderSavedMeal(meal));
+
+            updateCalories();
+            updateNutrition();
+
+        } catch (error) {
+            console.error("Meal loading error:", error);
+        }
+    }
 
     // MANUAL FOOD ENTRY
 
     document.querySelectorAll(".add-meal").forEach(button => {
 
-    button.addEventListener("click", async function() {
+        button.addEventListener("click", async function() {
 
-        const card = button.closest(".meal-card");
+            const card = button.closest(".meal-card");
 
-        const nameInput = card.querySelector(".food-name");
-        const caloriesInput = card.querySelector(".food-calories");
+            const nameInput = card.querySelector(".food-name");
+            const caloriesInput = card.querySelector(".food-calories");
 
-        const foodName = nameInput.value.trim();
-        const calories = Number(caloriesInput.value);
+            const foodName = nameInput.value.trim();
+            const calories = Number(caloriesInput.value);
 
-        if (!foodName || !Number.isFinite(calories) || calories <= 0) {
-            alert("Please enter a food name and valid calories.");
-            return;
-        }
-
-        const mealName = card.querySelector("h2").textContent.trim();
-
-        const mealData = {
-            food_name: foodName,
-            meal_type: mealName,
-            serving: "Manual entry",
-            grams: null,
-            calories: calories,
-            protein: 0,
-            carbs: 0,
-            fat: 0,
-            fiber: 0,
-            date: getTodayDate()
-        };
-
-        try {
-            const response = await fetch(API_URL, {
-                method: "POST",
-                headers: getAuthHeaders(),
-                body: JSON.stringify(mealData)
-            });
-
-            if (!response.ok) {
-                const error = await response.json();
-                console.error(error);
-                throw new Error("Could not save manual food.");
+            if (!foodName || !Number.isFinite(calories) || calories <= 0) {
+                alert("Please enter a food name and valid calories.");
+                return;
             }
 
-            const savedMeal = await response.json();
+            const mealName = card.querySelector("h2").textContent.trim();
 
-            renderSavedMeal(savedMeal);
+            const mealData = {
+                food_name: foodName,
+                meal_type: mealName,
+                serving: "Manual entry",
+                grams: null,
+                calories: calories,
+                protein: 0,
+                carbs: 0,
+                fat: 0,
+                fiber: 0,
+                date: getTodayDate()
+            };
 
-            nameInput.value = "";
-            caloriesInput.value = "";
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify(mealData)
+                });
 
-        } catch (error) {
-            alert("Food could not be saved.");
-            console.error(error);
-        }
+                if (!response.ok) {
+                    const error = await response.json();
+                    console.error(error);
+                    throw new Error("Could not save manual food.");
+                }
 
+                const savedMeal = await response.json();
+
+                renderSavedMeal(savedMeal);
+
+                nameInput.value = "";
+                caloriesInput.value = "";
+
+            } catch (error) {
+                alert("Food could not be saved.");
+                console.error(error);
+            }
+        });
     });
 
-});
     // FOOD DATABASE
-    // Nutrition values are approximate per 100 grams.
 
     const foods = [
-
         {
             name: "Chicken Breast",
             persian: "سینه مرغ",
@@ -572,7 +646,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Egg",
             persian: "تخم مرغ",
@@ -585,12 +658,11 @@ if (mealContainer) {
                 ["2 large eggs", 100]
             ]
         },
-
         {
             name: "Tuna",
             persian: "تن ماهی",
             category: "protein",
-            calories: 132, protein: 29, carbs: 0, fat: 1,
+            calories: 132, protein: 29, carbs: 0, fat: 1, fiber: 0,
             servings: [
                 ["1 tablespoon", 15],
                 ["Half palm", 45],
@@ -598,12 +670,11 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Ground Turkey",
             persian: "گوشت بوقلمون چرخ کرده",
             category: "protein",
-            calories: 170, protein: 21, carbs: 0, fat: 9,
+            calories: 170, protein: 21, carbs: 0, fat: 9, fiber: 0,
             servings: [
                 ["1 tablespoon", 15],
                 ["Half palm", 45],
@@ -611,12 +682,11 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Cooked Beef",
             persian: "گوشت گوساله پخته",
             category: "protein",
-            calories: 217, protein: 26, carbs: 0, fat: 12,
+            calories: 217, protein: 26, carbs: 0, fat: 12, fiber: 0,
             servings: [
                 ["1 tablespoon", 15],
                 ["Half palm", 45],
@@ -624,7 +694,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Cooked Rice",
             persian: "برنج پخته",
@@ -637,7 +706,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Cooked Pasta",
             persian: "ماکارونی پخته",
@@ -650,7 +718,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Lavash Bread",
             persian: "نان لواش",
@@ -663,7 +730,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Oats",
             persian: "جو دوسر پرک",
@@ -676,7 +742,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Potato",
             persian: "سیب زمینی",
@@ -689,7 +754,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Tomato",
             persian: "گوجه فرنگی",
@@ -702,7 +766,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Cucumber",
             persian: "خیار",
@@ -715,7 +778,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Broccoli",
             persian: "بروکلی",
@@ -728,7 +790,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Apple",
             persian: "سیب",
@@ -741,7 +802,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Banana",
             persian: "موز",
@@ -754,7 +814,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Orange",
             persian: "پرتقال",
@@ -767,7 +826,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Plain Yogurt",
             persian: "ماست ساده",
@@ -780,7 +838,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Milk",
             persian: "شیر",
@@ -793,7 +850,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Walnuts",
             persian: "گردو",
@@ -806,7 +862,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Almonds",
             persian: "بادام",
@@ -819,7 +874,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Olive Oil",
             persian: "روغن زیتون",
@@ -832,7 +886,6 @@ if (mealContainer) {
                 ["100 grams", 100]
             ]
         },
-
         {
             name: "Chia Seeds",
             persian: "دانه چیا",
@@ -847,7 +900,6 @@ if (mealContainer) {
         }
     ];
 
-
     // SEARCH AND FILTER
 
     const foodSearch = document.getElementById("foodSearch");
@@ -861,11 +913,9 @@ if (mealContainer) {
     let selectedCategory = "all";
 
     function displayFoods() {
-
         const searchTerm = foodSearch.value.trim().toLowerCase();
 
         const filteredFoods = foods.filter(food => {
-
             const matchesSearch =
                 food.name.toLowerCase().includes(searchTerm) ||
                 food.persian.includes(searchTerm);
@@ -885,7 +935,6 @@ if (mealContainer) {
         }
 
         filteredFoods.forEach(food => {
-
             const card = document.createElement("div");
             card.className = "food-item";
 
@@ -910,13 +959,10 @@ if (mealContainer) {
         });
     }
 
-
     // SELECT FOOD
 
     function selectFood(food) {
-
         selectedFood = food;
-
         foodInformation.innerHTML = "";
 
         const name = document.createElement("h3");
@@ -936,12 +982,11 @@ if (mealContainer) {
 
         servingSize.innerHTML = "";
 
-        food.servings.forEach((serving, index) => {
-
+        food.servings.forEach(serving => {
             const option = document.createElement("option");
-
             option.value = serving[1];
-            option.textContent = serving[0] + " (approx. " + serving[1] + " g)";
+            option.textContent =
+                serving[0] + " (approx. " + serving[1] + " g)";
 
             servingSize.appendChild(option);
         });
@@ -952,14 +997,10 @@ if (mealContainer) {
         updateServingInformation();
     }
 
-
     // CALCULATE SELECTED SERVING
 
     function updateServingInformation() {
-
-        if (!selectedFood || !servingSize.value) {
-            return;
-        }
+        if (!selectedFood || !servingSize.value) return;
 
         const grams = Number(servingSize.value);
         const factor = grams / 100;
@@ -981,9 +1022,7 @@ if (mealContainer) {
 
         const oldResult = foodInformation.querySelector(".serving-result");
 
-        if (oldResult) {
-            oldResult.remove();
-        }
+        if (oldResult) oldResult.remove();
 
         result.className = "serving-result";
         foodInformation.appendChild(result);
@@ -991,113 +1030,75 @@ if (mealContainer) {
 
     servingSize.addEventListener("change", updateServingInformation);
 
-
     // ADD SELECTED FOOD TO MEAL
 
-    // ADD SELECTED FOOD TO MEAL
+    addSelectedFood.addEventListener("click", async function() {
+        if (!selectedFood || !servingSize.value) return;
 
-async function addFoodToMeal(mealCard, foodName, servingLabel, calories, mealData) {
+        const grams = Number(servingSize.value);
+        const factor = grams / 100;
 
-    try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: getAuthHeaders(),
-            body: JSON.stringify(mealData)
+        const calories = Number((selectedFood.calories * factor).toFixed(2));
+        const protein = Number((selectedFood.protein * factor).toFixed(2));
+        const carbs = Number((selectedFood.carbs * factor).toFixed(2));
+        const fat = Number((selectedFood.fat * factor).toFixed(2));
+        const fiber = Number((selectedFood.fiber * factor).toFixed(2));
+
+        const mealName = targetMeal.value;
+
+        const mealCard = Array.from(
+            document.querySelectorAll(".meal-card")
+        ).find(card => {
+            return card.querySelector("h2").textContent.trim() === mealName;
         });
 
-        if (!response.ok) {
-            throw new Error("Could not save food.");
+        if (!mealCard) {
+            alert("Meal section not found.");
+            return;
         }
 
-        const savedMeal = await response.json();
+        const servingLabel =
+            servingSize.options[servingSize.selectedIndex].textContent;
 
-        renderSavedMeal(savedMeal);
+        const mealData = {
+            food_name: selectedFood.name,
+            meal_type: mealName,
+            serving: servingLabel,
+            grams: grams,
+            calories: calories,
+            protein: protein,
+            carbs: carbs,
+            fat: fat,
+            fiber: fiber,
+            date: getTodayDate()
+        };
 
-    } catch (error) {
-        alert("Food could not be saved.");
-        console.error(error);
-    }
-}
-// ADD FOOD FROM DATABASE
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: getAuthHeaders(),
+                body: JSON.stringify(mealData)
+            });
 
-addSelectedFood.addEventListener("click", async function() {
+            if (!response.ok) {
+                const error = await response.json();
+                console.error(error);
+                throw new Error("Could not save food.");
+            }
 
-    if (!selectedFood || !servingSize.value) {
-        return;
-    }
+            const savedMeal = await response.json();
+            renderSavedMeal(savedMeal);
 
-    const grams = Number(servingSize.value);
-    const factor = grams / 100;
-
-    const calories = Number((selectedFood.calories * factor).toFixed(2));
-    const protein = Number((selectedFood.protein * factor).toFixed(2));
-    const carbs = Number((selectedFood.carbs * factor).toFixed(2));
-    const fat = Number((selectedFood.fat * factor).toFixed(2));
-    const fiber = Number((selectedFood.fiber * factor).toFixed(2));
-
-    const mealName = targetMeal.value;
-
-    const mealCard = Array.from(
-        document.querySelectorAll(".meal-card")
-    ).find(card => card.querySelector("h2").textContent.trim() === mealName);
-
-    if (!mealCard) {
-        alert("Meal section not found.");
-        return;
-    }
-
-    const servingLabel =
-        servingSize.options[servingSize.selectedIndex].textContent;
-
-    const mealData = {
-        food_name: selectedFood.name,
-        meal_type: mealName,
-        serving: servingLabel,
-        grams: grams,
-        calories: calories,
-        protein: protein,
-        carbs: carbs,
-        fat: fat,
-        fiber: fiber,
-        date: getTodayDate()
-    };
-
-    try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: getAuthHeaders(),
-            body: JSON.stringify(mealData)
-        });
-
-        if (!response.ok) {
-            const error = await response.json();
+        } catch (error) {
+            alert("Food could not be saved. Check your login and backend server.");
             console.error(error);
-            throw new Error("Could not save food.");
         }
-
-        const savedMeal = await response.json();
-
-        renderSavedMeal(savedMeal);
-
-    } catch (error) {
-        alert("Food could not be saved. Check your login and backend server.");
-        console.error(error);
-    }
-
-});
-
-
-// REMOVE MANUALLY ADDED FOOD
-
-// This will be added to the manual food entry
-// in the next step.
+    });
 
     // CATEGORY BUTTONS
 
     document.querySelectorAll(".food-categories button").forEach(button => {
-
         button.addEventListener("click", function() {
-
             selectedCategory = button.dataset.category;
 
             document.querySelectorAll(".food-categories button").forEach(btn => {
@@ -1105,18 +1106,21 @@ addSelectedFood.addEventListener("click", async function() {
             });
 
             button.classList.add("active-category");
-
             displayFoods();
         });
     });
 
-foodSearch.addEventListener("input", displayFoods);
+    foodSearch.addEventListener("input", displayFoods);
 
-displayFoods();
+    // INITIALIZE
 
-loadMeals();
-
+    displayFoods();
+    updateCalories();
+    updateNutrition();
+    loadMeals();
 }
+
+
 
 // RESTAURANT FINDER
 
