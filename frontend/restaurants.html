@@ -7,74 +7,87 @@
     <title>Restaurant Finder | NutriPlan</title>
 
     <link rel="stylesheet" href="style.css">
-   <link
-    href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css"
-    rel="stylesheet"
-/>
-<meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <link
+        href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css"
+        rel="stylesheet"
+    >
+
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 
 <body>
 
     <header>
-    <nav class="navbar">
+        <nav class="navbar">
 
-        <a href="index.html" class="logo">
-            Nutri<span>Plan</span>
-        </a>
+            <a href="index.html" class="logo">
+                Nutri<span>Plan</span>
+            </a>
 
-        <div class="nav-links">
-             <a href="index.html">Home</a>
-            <a href="progress.html">Progress</a>
-            <a href="calculator.html">Calorie Calculator</a>
-            <a href="recipes.html">Healthy Recipes</a>
-            <a href="meal-planner.html">Meal Planner</a>
-         <a href="restaurants.html" class="active">Restaurant Finder</a>
-        </div>
-<div class="profile-menu">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="progress.html">Progress</a>
+                <a href="calculator.html">Calorie Calculator</a>
+                <a href="recipes.html">Healthy Recipes</a>
+                <a href="meal-planner.html">Meal Planner</a>
+                <a href="restaurants.html" class="active">Restaurant Finder</a>
+            </div>
 
-    <button class="profile-icon" id="profileIcon">
-       <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
-     viewBox="0 0 24 24" fill="none" stroke="currentColor"
-     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="8" r="4"/>
-    <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
-</svg>
-    </button>
+            <div class="profile-menu">
 
-    <div class="profile-dropdown" id="profileDropdown">
+                <button class="profile-icon" id="profileIcon">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        width="22" height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
 
-      <h3>My Profile</h3>
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                    </svg>
+                </button>
 
-<div class="profile-info">
+                <div class="profile-dropdown" id="profileDropdown">
 
-    <p class="profile-name" id="menuName">--</p>
+                    <h3>My Profile</h3>
 
-    <p>Age: <span id="menuAge">--</span></p>
+                    <div class="profile-info">
 
-    <p>Height:
-        <span class="profile-value">
-            <span id="menuHeight">--</span>
-            <small>cm</small>
-        </span>
-    </p>
+                        <p class="profile-name" id="menuName">--</p>
 
-    <p>Weight:
-        <span class="profile-value">
-            <span id="menuWeight">--</span>
-            <small>kg</small>
-        </span>
-    </p>
+                        <p>Age: <span id="menuAge">--</span></p>
 
-</div>
+                        <p>
+                            Height:
+                            <span class="profile-value">
+                                <span id="menuHeight">--</span>
+                                <small>cm</small>
+                            </span>
+                        </p>
 
-        <a href="profile.html">Edit Profile</a>
+                        <p>
+                            Weight:
+                            <span class="profile-value">
+                                <span id="menuWeight">--</span>
+                                <small>kg</small>
+                            </span>
+                        </p>
 
-    </div>
+                    </div>
 
-</div>
-    </nav>
-</header>
+                    <a href="profile.html">Edit Profile</a>
+
+                </div>
+
+            </div>
+
+        </nav>
+    </header>
+
 
     <main class="restaurants-page">
 
@@ -83,6 +96,9 @@
         <p>
             Discover restaurants and explore healthier food options.
         </p>
+
+
+        <!-- LOCATION SEARCH -->
 
         <div class="restaurant-search">
 
@@ -98,51 +114,92 @@
 
         </div>
 
+
+        <!-- CUISINE FILTER -->
+
         <div class="restaurant-filters">
 
             <select id="cuisineFilter">
-                <option value="">All Cuisines</option>
+
+                <option value="All">All Cuisines</option>
                 <option value="Italian">Italian</option>
                 <option value="Indian">Indian</option>
                 <option value="Persian">Persian</option>
                 <option value="Japanese">Japanese</option>
+                <option value="French">French</option>
                 <option value="Healthy">Healthy Food</option>
-            </select>
 
-            <select id="priceFilter">
-                <option value="">All Prices</option>
-                <option value="budget">Budget Friendly</option>
-                <option value="medium">Moderate</option>
-                <option value="expensive">Expensive</option>
             </select>
 
         </div>
 
-      <div id="restaurantMap"></div>
-<a
-    id="maptoolkit-attribution"
-    href="https://www.maptoolkit.org/"
-    target="_blank"
-    rel="noopener"
->
-    <img
-        src="https://www.maptoolkit.org/assets/maptoolkit-attribution.png"
-        alt="Maptoolkit"
-    >
-</a>
-<div id="restaurantResults">
 
-    <p>
-        Enter a location to discover restaurants.
-    </p>
+        <!-- RESTAURANT MAP -->
 
-</div>
+        <div id="restaurantMap"></div>
+
+
+        <!-- MAP ATTRIBUTION -->
+
+        <a
+            id="maptoolkit-attribution"
+            href="https://www.maptoolkit.org/"
+            target="_blank"
+            rel="noopener"
+        >
+            <img
+                src="https://www.maptoolkit.org/assets/maptoolkit-attribution.png"
+                alt="Maptoolkit"
+            >
+        </a>
+
+
+        <!-- SNAPPFOOD SUGGESTION -->
+
+        <div id="snappfoodSuggestion" style="display: none;">
+
+            <h3>Looking for food delivery?</h3>
+
+            <p>
+                Explore more restaurants and order your favorite meals
+                through Snappfood.
+            </p>
+
+            <a
+                href="https://snappfood.ir"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Visit Snappfood
+            </a>
+
+        </div>
+
+
+        <!-- RESTAURANT RESULTS -->
+
+        <div id="restaurantResults">
+
+            <p>
+                Enter a location to discover restaurants.
+            </p>
+
+        </div>
+
     </main>
+
 
     <footer>
         <p>© 2026 NutriPlan. All rights reserved.</p>
     </footer>
-<script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+
+
+    <!-- MAPLIBRE -->
+
+    <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+
     <script src="script.js"></script>
 
 </body>

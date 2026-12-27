@@ -1,7 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
-from .models import UserProfile, MealEntry
-
+from .models import UserProfile, MealEntry, WeightEntry
 
 class UserProfileSerializer(serializers.ModelSerializer):
 
@@ -49,3 +48,15 @@ class MealEntrySerializer(serializers.ModelSerializer):
             'fiber',
             'date',
         ]
+
+class WeightEntrySerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = WeightEntry
+        fields = [
+            'id',
+            'weight',
+            'date',
+            'created_at',
+        ]
+        read_only_fields = ['id', 'created_at'] 

@@ -23,25 +23,32 @@ if (profileForm) {
     const token = localStorage.getItem("authToken");
     const message = document.getElementById("profileMessage");
 
+    let messageTimer;
+function showProfileMessage(text) {
+    alert(text);
+}
     // LOAD PROFILE FROM BACKEND
 
     async function loadProfile() {
 
         if (!token) {
-            message.textContent = "Please log in first.";
+            showProfileMessage("Please log in first.");
             return;
         }
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/api/profile/", {
-                method: "GET",
-                headers: {
-                    "Authorization": "Token " + token
+            const response = await fetch(
+                "http://127.0.0.1:8000/api/profile/",
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Token " + token
+                    }
                 }
-            });
+            );
 
             if (!response.ok) {
-                message.textContent = "Could not load profile.";
+                showProfileMessage("Could not load profile.");
                 console.error("Profile GET error:", await response.text());
                 return;
             }
@@ -56,107 +63,100 @@ if (profileForm) {
             document.getElementById("activity").value = profile.activity || "";
             document.getElementById("goal").value = profile.goal || "";
 
-            localStorage.setItem("userProfile", JSON.stringify(profile));
+            localStorage.setItem(
+                "userProfile",
+                JSON.stringify(profile)
+            );
 
         } catch (error) {
-            message.textContent = "Could not connect to the server.";
+            showProfileMessage("Could not connect to the server.");
             console.error("Profile loading error:", error);
         }
     }
 
-    loadProfile();
+    // SAVE PROFILE TO BACKEND
 
-   // SAVE PROFILE TO BACKEND
+    profileForm.addEventListener("submit", async function(event) {
 
-profileForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
 
-    event.preventDefault();
-
-    if (!token) {
-        message.textContent = "Please log in first.";
-        return;
-    }
-
-    const age = Number(document.getElementById("age").value);
-    const height = Number(document.getElementById("height").value);
-    const weight = Number(document.getElementById("weight").value);
-
-    if (age < 18 || age > 120) {
-        message.textContent = "You must be between 18 and 120 years old.";
-        return;
-    }
-
-    if (height < 100 || height > 250) {
-        message.textContent = "Height must be between 100 and 250 cm.";
-        return;
-    }
-
-    if (weight < 25 || weight > 300) {
-        message.textContent = "Weight must be between 25 and 300 kg.";
-        return;
-    }
-
-    const profile = {
-        name: document.getElementById("name").value.trim(),
-        age: age,
-        gender: document.getElementById("gender").value,
-        height: height,
-        weight: weight,
-        activity: document.getElementById("activity").value,
-        goal: document.getElementById("goal").value
-    };
-
-    try {
-        const response = await fetch("http://127.0.0.1:8000/api/profile/", {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": "Token " + token
-            },
-            body: JSON.stringify(profile)
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            message.textContent = "Could not save profile.";
-            console.error("Profile PUT error:", data);
+        if (!token) {
+            showProfileMessage("Please log in first.");
             return;
         }
 
-        localStorage.setItem("userProfile", JSON.stringify(data));
+        const age = Number(document.getElementById("age").value);
+        const height = Number(document.getElementById("height").value);
+        const weight = Number(document.getElementById("weight").value);
 
-        // UPDATE WEIGHT HISTORY
-
-        let updatedHistory = JSON.parse(
-            localStorage.getItem("weightHistory")
-        ) || [];
-
-        const today = new Date().toLocaleDateString("en-GB");
-        const lastRecord = updatedHistory[updatedHistory.length - 1];
-
-        if (lastRecord && lastRecord.date === today) {
-            lastRecord.weight = profile.weight;
-        } else {
-            updatedHistory.push({
-                weight: profile.weight,
-                date: today
-            });
+        if (age < 18 || age > 120) {
+            showProfileMessage("You must be between 18 and 120 years old.");
+            return;
         }
 
-        localStorage.setItem(
-            "weightHistory",
-            JSON.stringify(updatedHistory)
-        );
+        if (height < 100 || height > 250) {
+            showProfileMessage("Height must be between 100 and 250 cm.");
+            return;
+        }
 
-        message.textContent = "Profile saved successfully!";
+        if (weight < 25 || weight > 300) {
+            showProfileMessage("Weight must be between 25 and 300 kg.");
+            return;
+        }
 
-    } catch (error) {
-        message.textContent = "Could not connect to the server.";
-        console.error("Profile saving error:", error);
-    }
-});
+        const profile = {
+            name: document.getElementById("name").value.trim(),
+            age: age,
+            gender: document.getElementById("gender").value,
+            height: height,
+            weight: weight,
+            activity: document.getElementById("activity").value,
+            goal: document.getElementById("goal").value
+        };
+
+        try {
+
+            const response = await fetch(
+                "http://127.0.0.1:8000/api/profile/",
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Token " + token
+                    },
+                    body: JSON.stringify(profile)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                showProfileMessage("Could not save profile.");
+                console.error("Profile PUT error:", data);
+                return;
+            }
+
+            localStorage.setItem(
+                "userProfile",
+                JSON.stringify(data)
+            );
+
+            showProfileMessage("Profile saved successfully!");
+
+        } catch (error) {
+
+            showProfileMessage("Could not connect to the server.");
+            console.error("Profile saving error:", error);
+
+        }
+
+    });
+
+    loadProfile();
+
 }
+
+
 
 // BMI AND CALORIE CALCULATOR
 
@@ -1126,8 +1126,14 @@ if (restaurantSearchButton) {
 
     const locationInput = document.getElementById("restaurantLocation");
     const cuisineFilter = document.getElementById("cuisineFilter");
-    const priceFilter = document.getElementById("priceFilter");
     const resultsContainer = document.getElementById("restaurantResults");
+    const snappfoodSuggestion = document.getElementById("snappfoodSuggestion");
+
+    //RTL TEXT SUPPORT
+maplibregl.setRTLTextPlugin(
+    "https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.3.0/dist/mapbox-gl-rtl-text.js",
+    true
+);
 
     // INITIALIZE MAP
 
@@ -1143,49 +1149,66 @@ if (restaurantSearchButton) {
         "top-right"
     );
 
-    // DEMO RESTAURANT DATA
+
+    // RESTAURANT DATA
 
     let restaurants = [];
+    let restaurantMarkers = [];
+
+    let currentLatitude = null;
+    let currentLongitude = null;
+
 
     // DISPLAY RESTAURANTS
 
     function displayRestaurants() {
 
-        const selectedCuisine = cuisineFilter.value;
-        const selectedPrice = priceFilter.value;
-
-        const filteredRestaurants = restaurants.filter(restaurant => {
-
-            const matchesCuisine =
-    !selectedCuisine ||
-    restaurant.cuisine === selectedCuisine;
-
-const matchesPrice =
-    !selectedPrice ||
-    restaurant.price === selectedPrice;
-
-            return matchesCuisine && matchesPrice;
-        });
-
         resultsContainer.innerHTML = "";
 
         const heading = document.createElement("p");
         heading.textContent = "Restaurants near your selected location";
+
         resultsContainer.appendChild(heading);
 
-        if (filteredRestaurants.length === 0) {
+        if (restaurants.length === 0) {
 
             const message = document.createElement("p");
-            message.textContent = "No restaurants found. Try different filters.";
-            resultsContainer.appendChild(message);
+            message.textContent =
+                "No restaurants found. Try another location or cuisine.";
 
+            resultsContainer.appendChild(message);
             return;
         }
 
-        filteredRestaurants.forEach(restaurant => {
+        restaurants.forEach(restaurant => {
 
             const card = document.createElement("div");
             card.className = "restaurant-card";
+            card.style.cursor = "pointer";
+
+            // MOVE MAP WHEN CLICKING RESTAURANT CARD
+
+            card.addEventListener("click", function() {
+
+                if (
+                    restaurant.latitude === null ||
+                    restaurant.longitude === null
+                ) {
+                    alert("Location is not available for this restaurant.");
+                    return;
+                }
+
+                map.flyTo({
+                    center: [
+                        restaurant.longitude,
+                        restaurant.latitude
+                    ],
+                    zoom: 16,
+                    speed: 1.2,
+                    essential: true
+                });
+
+            });
 
             const name = document.createElement("h2");
             name.textContent = restaurant.name;
@@ -1196,83 +1219,183 @@ const matchesPrice =
             const cuisine = document.createElement("p");
             cuisine.textContent = "Cuisine: " + restaurant.cuisine;
 
-            const price = document.createElement("p");
-            price.textContent = "Price: " + restaurant.price;
-
             card.appendChild(name);
             card.appendChild(description);
             card.appendChild(cuisine);
-            card.appendChild(price);
 
             resultsContainer.appendChild(card);
+
         });
     }
-// FETCH REAL RESTAURANTS
 
-async function fetchRestaurants(latitude, longitude) {
 
-    resultsContainer.innerHTML = "<p>Finding nearby restaurants...</p>";
+    // FETCH RESTAURANTS FROM FOURSQUARE
 
-   const query = `
-    [out:json][timeout:25];
-    nwr["amenity"="restaurant"](around:2000,${latitude},${longitude});
-    out center tags;
-`;
-    try {
+    async function fetchRestaurants(latitude, longitude) {
 
-       const response = await fetch(
-    "https://overpass.kumi.systems/api/interpreter",
-            {
-                method: "POST",
-                body: "data=" + encodeURIComponent(query)
+        currentLatitude = latitude;
+        currentLongitude = longitude;
+
+        // REMOVE OLD MARKERS
+
+        restaurantMarkers.forEach(marker => marker.remove());
+        restaurantMarkers = [];
+
+        resultsContainer.innerHTML =
+            "<p>Finding nearby restaurants...</p>";
+
+        const selectedCuisine = cuisineFilter.value || "All";
+
+        const apiURL =
+            `http://127.0.0.1:8000/api/restaurants/` +
+            `?latitude=${latitude}` +
+            `&longitude=${longitude}` +
+            `&cuisine=${encodeURIComponent(selectedCuisine)}`;
+
+        try {
+
+            const response = await fetch(apiURL);
+
+            if (!response.ok) {
+                throw new Error(
+                    "Restaurant search failed. Status: " + response.status
+                );
             }
-        );
 
-      if (!response.ok) {
-    throw new Error("Restaurant search failed. Status: " + response.status);
-}
+            const data = await response.json();
 
-       const responseText = await response.text();
+            if (!data.results || !Array.isArray(data.results)) {
+                throw new Error("Invalid restaurant data received.");
+            }
 
-if (!response.ok) {
-    throw new Error("Restaurant search failed. Status: " + response.status);
-}
+            restaurants = data.results.map(place => {
 
-let data;
+                const categories = place.categories || [];
 
-try {
-    data = JSON.parse(responseText);
-} catch (error) {
-    throw new Error(
-        "The restaurant server returned invalid data."
-    );
-}
-        restaurants = data.elements.map(place => {
+                const address =
+                    place.location?.formatted_address ||
+                    place.location?.address ||
+                    "Address not available";
 
-            const tags = place.tags || {};
+                // GET RESTAURANT COORDINATES
 
-            return {
-                name: tags.name || "Unnamed Restaurant",
-                cuisine: tags.cuisine || "Not specified",
-                price: "unknown",
-                description: tags["addr:street"] || "Address not available",
-                latitude: place.lat || place.center?.lat,
-                longitude: place.lon || place.center?.lon
-            };
+                const rawLatitude =
+                    place.latitude ??
+                    place.geocodes?.main?.latitude;
 
-        });
+                const rawLongitude =
+                    place.longitude ??
+                    place.geocodes?.main?.longitude;
 
-        displayRestaurants();
+                const restaurantLatitude = Number(rawLatitude);
+                const restaurantLongitude = Number(rawLongitude);
 
-    } catch (error) {
+                const validCoordinates =
+                    rawLatitude != null &&
+                    rawLongitude != null &&
+                    Number.isFinite(restaurantLatitude) &&
+                    Number.isFinite(restaurantLongitude) &&
+                    restaurantLatitude >= -90 &&
+                    restaurantLatitude <= 90 &&
+                    restaurantLongitude >= -180 &&
+                    restaurantLongitude <= 180;
 
-    console.error("Restaurant Error:", error);
+                const restaurant = {
 
-    resultsContainer.innerHTML =
-        "<p>Error: " + error.message + "</p>";
+                    name: place.name || "Unnamed Restaurant",
 
-}
-}
+                    cuisine: selectedCuisine === "All"
+                        ? (categories[0]?.name || "Not specified")
+                        : selectedCuisine,
+
+                    description: address,
+
+                    latitude: validCoordinates
+                        ? restaurantLatitude
+                        : null,
+
+                    longitude: validCoordinates
+                        ? restaurantLongitude
+                        : null
+
+                };
+
+                console.log(
+                    "Restaurant location:",
+                    restaurant.name,
+                    restaurant.latitude,
+                    restaurant.longitude
+                );
+
+                return restaurant;
+
+            });
+
+            console.log("All restaurants:", restaurants);
+
+            // DISPLAY RESTAURANTS
+
+            displayRestaurants();
+
+
+            // ADD MARKERS TO MAP
+
+            restaurants.forEach(restaurant => {
+
+                if (
+                    restaurant.latitude === null ||
+                    restaurant.longitude === null
+                ) {
+                    return;
+                }
+
+                const popup = new maplibregl.Popup({
+                    offset: 25
+                }).setText(
+                    restaurant.name + " - " + restaurant.description
+                );
+
+              const marker = new maplibregl.Marker()
+    .setLngLat([
+        restaurant.longitude,
+        restaurant.latitude
+    ])
+    .setPopup(popup)
+    .addTo(map);
+
+// ZOOM IN WHEN MARKER IS CLICKED
+
+marker.getElement().addEventListener("click", function() {
+
+    map.flyTo({
+        center: [
+            restaurant.longitude,
+            restaurant.latitude
+        ],
+        zoom: 16,
+        speed: 1.2,
+        essential: true
+    });
+
+});
+
+                restaurantMarkers.push(marker);
+
+            });
+
+        } catch (error) {
+
+            console.error("Restaurant Error:", error);
+
+            restaurants = [];
+
+            resultsContainer.innerHTML =
+                "<p>Error: " + error.message + "</p>";
+
+        }
+    }
+
+
     // SEARCH LOCATION
 
     restaurantSearchButton.addEventListener("click", async function() {
@@ -1284,11 +1407,14 @@ try {
             return;
         }
 
+        snappfoodSuggestion.style.display = "none";
+
         try {
 
             const response = await fetch(
                 `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=1&language=en&format=json`
             );
+
             if (!response.ok) {
                 throw new Error("Location search failed.");
             }
@@ -1302,29 +1428,66 @@ try {
 
             const place = data.results[0];
 
+            // MOVE MAP TO SELECTED CITY
+
             map.flyTo({
                 center: [place.longitude, place.latitude],
                 zoom: 12,
                 essential: true
             });
 
-           await fetchRestaurants(place.latitude, place.longitude);
+            // CHECK IF CITY IS IN IRAN
+
+            const countryCode = (place.country_code || "").toUpperCase();
+
+            if (countryCode === "IR") {
+                snappfoodSuggestion.style.display = "block";
+            } else {
+                snappfoodSuggestion.style.display = "none";
+            }
+
+            // FETCH RESTAURANTS
+
+            await fetchRestaurants(
+                place.latitude,
+                place.longitude
+            );
 
         } catch (error) {
 
-            console.error(error);
-            alert("Could not find this location. Please try again.");
+            console.error("Location Search Error:", error);
+
+            alert(
+                "Location search failed: " + error.message
+            );
 
         }
+
     });
 
-    // FILTERS
 
-    cuisineFilter.addEventListener("change", displayRestaurants);
-    priceFilter.addEventListener("change", displayRestaurants);
+    // CUISINE FILTER
 
-}
-// CALCULATOR LANGUAGE SWITCH
+    cuisineFilter.addEventListener("change", function() {
+
+        if (
+            currentLatitude !== null &&
+            currentLongitude !== null
+        ) {
+
+            fetchRestaurants(
+                currentLatitude,
+                currentLongitude
+            );
+
+        }
+
+    });
+
+} // END RESTAURANT FINDER
+
+
+
 // CALCULATOR LANGUAGE SWITCH
 
 const languageToggle = document.getElementById("languageToggle");
@@ -1369,6 +1532,19 @@ if (languageToggle) {
 
     });
 }
+
+// PROFILE NAVIGATION
+
+const profileNavLink = document.getElementById("profileNavLink");
+
+if (profileNavLink) {
+
+    if (localStorage.getItem("authToken")) {
+        profileNavLink.style.display = "inline-block";
+    }
+
+}
+
 // LOGIN FORM
 
 const loginForm = document.getElementById("loginForm");
@@ -1405,7 +1581,10 @@ if (loginForm) {
             }
 
             localStorage.setItem("authToken", data.token);
-            alert("Login successful!");
+             alert("Login successful!");
+             if (profileNavLink) {
+    profileNavLink.style.display = "inline-block";
+}
 
         } catch (error) {
             alert("Could not connect to the server.");
@@ -1459,6 +1638,9 @@ console.log("Username being sent:", username);
             }
 
             localStorage.setItem("authToken", data.token);
+            if (profileNavLink) {
+    profileNavLink.style.display = "inline-block";
+}
             localStorage.setItem("username", data.username);
 
            message.textContent = "Account created successfully!";
@@ -1478,200 +1660,263 @@ if (weightForm) {
     const weightInput = document.getElementById("weightInput");
     const weightHistory = document.getElementById("weightHistory");
 
-    let weights = JSON.parse(localStorage.getItem("weightHistory")) || [];
-    // LOAD INITIAL WEIGHT FROM PROFILE
+    const WEIGHT_API = "http://127.0.0.1:8000/api/weights/";
+    let weights = [];
+    let weightChart = null;
 
-const savedProfile = JSON.parse(
-    localStorage.getItem("userProfile")
-);
+// LOAD DAILY CALORIE GOAL
 
-if (weights.length === 0 && savedProfile && savedProfile.weight) {
+async function loadCalorieGoal() {
 
-    weights.push({
-        weight: Number(savedProfile.weight),
-        date: new Date().toLocaleDateString("en-GB")
-    });
+    const calorieGoalElement = document.getElementById("calorieGoal");
+    const token = localStorage.getItem("authToken");
 
-    localStorage.setItem(
-        "weightHistory",
-        JSON.stringify(weights)
-    );
+    if (!token) return;
+
+    try {
+
+        const response = await fetch(
+            "http://127.0.0.1:8000/api/profile/",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Token " + token
+                }
+            }
+        );
+
+        if (!response.ok) return;
+
+        const profile = await response.json();
+
+        localStorage.setItem(
+            "userProfile",
+            JSON.stringify(profile)
+        );
+
+        const age = Number(profile.age);
+        const height = Number(profile.height);
+        const weight = Number(profile.weight);
+        const activity = Number(profile.activity);
+
+        const gender = profile.gender;
+        const goal = profile.goal;
+
+        if (!age || !height || !weight || !activity || !gender || !goal) {
+            return;
+        }
+
+        let bmr;
+
+        if (gender === "male") {
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+        } else {
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+        }
+
+        const tdee = bmr * activity;
+
+        let calorieTarget;
+
+        if (goal === "lose") {
+            calorieTarget = tdee * 0.85;
+        } else if (goal === "gain") {
+            calorieTarget = tdee * 1.10;
+        } else {
+            calorieTarget = tdee;
+        }
+
+        calorieGoalElement.textContent =
+            Math.round(calorieTarget) + " kcal";
+
+    } catch (error) {
+        console.error("Calorie goal error:", error);
+    }
 }
-let weightChart = null;
+
+loadCalorieGoal();
+    function getAuthHeaders() {
+        const token = localStorage.getItem("authToken");
+
+        return {
+            "Content-Type": "application/json",
+            "Authorization": "Token " + token
+        };
+    }
+
+    function formatDate(dateString) {
+        const parts = dateString.split("-");
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function getTodayDate() {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    async function loadWeights() {
+
+        try {
+            const response = await fetch(WEIGHT_API, {
+                method: "GET",
+                headers: getAuthHeaders()
+            });
+
+            if (!response.ok) {
+                throw new Error("Could not load weight history.");
+            }
+
+            weights = await response.json();
+
+            updateProgress();
+
+        } catch (error) {
+            console.error(error);
+            weightHistory.innerHTML =
+                "<p>Could not load weight history. Please log in again.</p>";
+        }
+    }
+
     function updateProgress() {
 
         const currentWeight = document.getElementById("currentWeight");
         const startingWeight = document.getElementById("startingWeight");
         const weightChange = document.getElementById("weightChange");
 
-      if (weights.length === 0) {
-    currentWeight.textContent = "-- kg";
-    startingWeight.textContent = "-- kg";
-    weightChange.textContent = "-- kg";
-    weightHistory.innerHTML = "<p>No weight records yet.</p>";
+        if (weights.length === 0) {
 
-    const chartCanvas = document.getElementById("weightChart");
+            currentWeight.textContent = "-- kg";
+            startingWeight.textContent = "-- kg";
+            weightChange.textContent = "-- kg";
 
-    if (chartCanvas && typeof Chart !== "undefined") {
+            weightHistory.innerHTML = "<p>No weight records yet.</p>";
 
-        if (weightChart) {
-            weightChart.destroy();
+        } else {
+
+            const firstWeight = Number(weights[0].weight);
+            const latestWeight = Number(weights[weights.length - 1].weight);
+
+            const change = latestWeight - firstWeight;
+
+            currentWeight.textContent = latestWeight.toFixed(1) + " kg";
+            startingWeight.textContent = firstWeight.toFixed(1) + " kg";
+
+            weightChange.textContent =
+                (change > 0 ? "+" : "") + change.toFixed(1) + " kg";
+
+            weightHistory.innerHTML = "<h3>Recorded Weights</h3>";
+
+            weights.slice().reverse().forEach(record => {
+
+                const item = document.createElement("div");
+                item.className = "weight-history-item";
+
+                const text = document.createElement("span");
+
+                text.textContent =
+                    formatDate(record.date) + " — " +
+                    Number(record.weight).toFixed(1) + " kg";
+
+                const removeButton = document.createElement("button");
+
+                removeButton.textContent = "Remove";
+                removeButton.className = "remove-weight";
+
+                removeButton.addEventListener("click", async function() {
+
+                    if (!confirm("Are you sure you want to remove this record?")) {
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch(
+                            WEIGHT_API + record.id + "/",
+                            {
+                                method: "DELETE",
+                                headers: getAuthHeaders()
+                            }
+                        );
+
+                        if (!response.ok) {
+                            throw new Error("Could not remove this weight.");
+                        }
+
+                        await loadWeights();
+
+                    } catch (error) {
+                        console.error(error);
+                        alert("Could not remove this weight.");
+                    }
+
+                });
+
+                item.appendChild(text);
+                item.appendChild(removeButton);
+
+                weightHistory.appendChild(item);
+
+            });
         }
 
-        weightChart = new Chart(chartCanvas, {
-            type: "line",
-            data: {
-                labels: [],
-                datasets: [{
-                    label: "Weight (kg)",
-                    data: [],
-                    borderColor: "#789477",
-                    backgroundColor: "rgba(120, 148, 119, 0.15)"
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    x: {
-                        title: {
-                            display: true,
-                            text: "Date"
-                        }
-                    },
-                    y: {
-                        title: {
-                            display: true,
-                            text: "Weight (kg)"
-                        },
-                        min: 0,
-                        max: 100
-                    }
-                }
-            }
-        });
-    }
-
-    return;
-}
-
-       const firstWeight = weights[0].weight;
-
-const currentProfile = JSON.parse(
-    localStorage.getItem("userProfile")
-);
-
-const currentWeightValue =
-    currentProfile && Number(currentProfile.weight) > 0
-        ? Number(currentProfile.weight)
-        : weights[weights.length - 1].weight;
-
-// SYNC CURRENT WEIGHT WITH CHART HISTORY
-
-const today = new Date().toLocaleDateString("en-GB");
-
-const lastRecord = weights[weights.length - 1];
-
-if (lastRecord && lastRecord.date === today) {
-    lastRecord.weight = currentWeightValue;
-} else if (!lastRecord || lastRecord.weight !== currentWeightValue) {
-    weights.push({
-        weight: currentWeightValue,
-        date: today
-    });
-}
-
-localStorage.setItem("weightHistory", JSON.stringify(weights));
-
-const change = currentWeightValue - firstWeight;
-
-currentWeight.textContent = currentWeightValue + " kg";
-startingWeight.textContent = firstWeight + " kg";
-        weightChange.textContent =
-            (change > 0 ? "+" : "") + change.toFixed(1) + " kg";
-
-        weightHistory.innerHTML = "<h3>Recorded Weights</h3>";
-weights.slice().reverse().forEach((record, index) => {
-
-    const item = document.createElement("div");
-    item.className = "weight-history-item";
-
-    const text = document.createElement("span");
-
-    text.textContent =
-        record.date + " — " + record.weight + " kg";
-
-    const removeButton = document.createElement("button");
-
-    removeButton.textContent = "Remove";
-    removeButton.className = "remove-weight";
-
-    removeButton.addEventListener("click", function() {
-
-        const actualIndex = weights.length - 1 - index;
-
-        weights.splice(actualIndex, 1);
-
-        localStorage.setItem(
-            "weightHistory",
-            JSON.stringify(weights)
-        );
-
-        updateProgress();
-
-    });
-
-    item.appendChild(text);
-    item.appendChild(removeButton);
-
-    weightHistory.appendChild(item);
-
-});
         // WEIGHT CHART
 
-const chartCanvas = document.getElementById("weightChart");
+        const chartCanvas = document.getElementById("weightChart");
 
-if (chartCanvas && typeof Chart !== "undefined") {
+        if (chartCanvas && typeof Chart !== "undefined") {
 
-    if (weightChart) {
-        weightChart.destroy();
-    }
+            if (weightChart) {
+                weightChart.destroy();
+            }
 
-    weightChart = new Chart(chartCanvas, {
-        type: "line",
+            weightChart = new Chart(chartCanvas, {
 
-        data: {
-            labels: weights.map(record => record.date),
+                type: "line",
 
-            datasets: [{
-                label: "Weight (kg)",
-                data: weights.map(record => record.weight),
-                borderColor: "#789477",
-                backgroundColor: "rgba(120, 148, 119, 0.15)",
-                borderWidth: 3,
-                tension: 0.3,
-                fill: true
-            }]
-        },
+                data: {
+                    labels: weights.map(record => formatDate(record.date)),
 
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
+                    datasets: [{
+                        label: "Weight (kg)",
+                        data: weights.map(record => Number(record.weight)),
+                        borderColor: "#789477",
+                        backgroundColor: "rgba(120, 148, 119, 0.15)",
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
 
-            scales: {
-                y: {
-                    title: {
-                        display: true,
-                        text: "Weight (kg)"
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    scales: {
+                        y: {
+                            title: {
+                                display: true,
+                                text: "Weight (kg)"
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: "Date"
+                            }
+                        }
                     }
                 }
-            }
+
+            });
         }
-    });
-}
     }
 
-    weightForm.addEventListener("submit", function(event) {
+    // ADD NEW WEIGHT
+
+    weightForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
 
@@ -1682,36 +1927,60 @@ if (chartCanvas && typeof Chart !== "undefined") {
             return;
         }
 
-        const today = new Date().toLocaleDateString("en-GB");
+        try {
 
-        weights.push({
-            weight: weight,
-            date: today
-        });
+            const response = await fetch(WEIGHT_API, {
 
-        localStorage.setItem("weightHistory", JSON.stringify(weights));
-// UPDATE PROFILE WEIGHT
+                method: "POST",
 
-const savedProfile = JSON.parse(
-    localStorage.getItem("userProfile")
-);
+                headers: getAuthHeaders(),
 
-if (savedProfile) {
-    savedProfile.weight = weight;
+                body: JSON.stringify({
+                    weight: weight,
+                    date: getTodayDate()
+                })
 
-    localStorage.setItem(
-        "userProfile",
-        JSON.stringify(savedProfile)
-    );
-}
-        weightInput.value = "";
+            });
 
-        updateProgress();
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(JSON.stringify(data));
+            }
+
+            // UPDATE LOCAL PROFILE
+
+            const savedProfile = JSON.parse(
+                localStorage.getItem("userProfile")
+            ) || {};
+
+            savedProfile.weight = weight;
+
+            localStorage.setItem(
+                "userProfile",
+                JSON.stringify(savedProfile)
+            );
+
+            weightInput.value = "";
+
+            await loadWeights();
+
+        } catch (error) {
+
+            console.error(error);
+            alert("Could not save weight. Please check your login and try again.");
+
+        }
 
     });
 
-    updateProgress();
+    // LOAD WEIGHT HISTORY
+
+    loadWeights();
+
 }
+
+
 // PROFILE DROPDOWN
 
 const profileIcon = document.getElementById("profileIcon");
@@ -1741,9 +2010,12 @@ if (profileIcon && profileDropdown) {
 
     });
 }
+
 document.addEventListener("click", function(event) {
 
     if (
+        profileIcon &&
+        profileDropdown &&
         !profileIcon.contains(event.target) &&
         !profileDropdown.contains(event.target)
     ) {
@@ -1751,6 +2023,8 @@ document.addEventListener("click", function(event) {
     }
 
 });
+
+
 // MOBILE NAVIGATION
 
 const menuToggle = document.getElementById("menuToggle");
@@ -1765,3 +2039,17 @@ if (menuToggle && navbar) {
             : "☰";
     });
 } 
+// LOGOUT
+
+const logoutButton = document.getElementById("logoutButton");
+
+if (logoutButton) {
+    logoutButton.addEventListener("click", function() {
+
+        localStorage.removeItem("authToken");
+        localStorage.removeItem("userProfile");
+
+        window.location.href = "login.html";
+
+    });
+}

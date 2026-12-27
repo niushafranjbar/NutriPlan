@@ -1,16 +1,24 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated
-from rest_framework import status
-from rest_framework.authtoken.models import Token
+import json
+import urllib.parse
+import urllib.request
+import urllib.error
+
+from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model
 from django.shortcuts import get_object_or_404
 
-from .models import UserProfile, MealEntry
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.authtoken.models import Token
+
+from .models import UserProfile, MealEntry, WeightEntry
 from .serializers import (
     UserProfileSerializer,
     UserRegistrationSerializer,
-    MealEntrySerializer
+    MealEntrySerializer,
+    WeightEntrySerializer
 )
 
 
@@ -123,7 +131,6 @@ class MealEntryView(APIView):
 
     permission_classes = [IsAuthenticated]
 
-    # دریافت غذاهای کاربر
     def get(self, request):
         entries = MealEntry.objects.filter(
             user=request.user
@@ -132,7 +139,6 @@ class MealEntryView(APIView):
         serializer = MealEntrySerializer(entries, many=True)
         return Response(serializer.data)
 
-    # ذخیره غذای جدید
     def post(self, request):
         serializer = MealEntrySerializer(data=request.data)
 
@@ -152,7 +158,7 @@ class MealEntryView(APIView):
 class MealEntryDetailView(APIView):
 
     permission_classes = [IsAuthenticated]
-# حذف غذا
+
     def delete(self, request, pk):
         entry = get_object_or_404(
             MealEntry,
@@ -166,3 +172,188 @@ class MealEntryDetailView(APIView):
             {'message': 'Meal entry deleted successfully'},
             status=status.HTTP_200_OK
         )
+
+
+class WeightEntryView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        entries = WeightEntry.objects.filter(
+            user=request.user
+        ).order_by('date', 'created_at')
+
+        serializer = WeightEntrySerializer(
+            entries,
+            many=True
+        )
+
+        return Response(serializer.data)
+
+    def post(self, request):
+        serializer = WeightEntrySerializer(data=request.data)
+
+        if serializer.is_valid():
+            entry = serializer.save(user=request.user)
+
+            profile, created = UserProfile.objects.get_or_create(
+                user=request.user
+            )
+
+            profile.weight = entry.weight
+            profile.save()
+
+            return Response(
+                serializer.data,
+                status=status.HTTP_201_CREATED
+            )
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
+class WeightEntryDetailView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, pk):
+        entry = get_object_or_404(
+            WeightEntry,
+            pk=pk,
+            user=request.user
+        )
+
+        entry.delete()
+
+        latest_entry = WeightEntry.objects.filter(
+            user=request.user
+        ).order_by('-date', '-created_at').first()
+
+        if latest_entry:
+            profile, created = UserProfile.objects.get_or_create(
+                user=request.user
+            )
+
+            profile.weight = latest_entry.weight
+            profile.save()
+
+        return Response(
+            {'message': 'Weight entry deleted successfully'},
+            status=status.HTTP_200_OK
+        )
+
+
+class RestaurantSearchView(APIView):
+
+    permission_classes = []
+
+    def get(self, request):
+
+        api_key = settings.FOURSQUARE_API_KEY
+
+        # Temporary debugging information
+        print("FOURSQUARE KEY LOADED:", bool(api_key))
+        print("KEY LENGTH:", len(api_key) if api_key else 0)
+
+        if not api_key:
+            return Response(
+                {"error": "Foursquare API key is not configured."},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+        latitude = request.query_params.get("latitude")
+        longitude = request.query_params.get("longitude")
+        cuisine = request.query_params.get("cuisine", "All")
+
+        if not latitude or not longitude:
+            return Response(
+                {"error": "Latitude and longitude are required."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        try:
+            latitude = float(latitude)
+            longitude = float(longitude)
+
+            if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+                raise ValueError()
+
+        except ValueError:
+            return Response(
+                {"error": "Invalid coordinates."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if cuisine == "All":
+            query = "restaurant"
+        elif cuisine == "Healthy":
+            query = "healthy food restaurant"
+        else:
+            query = cuisine + " restaurant"
+
+        params = {
+            "ll": f"{latitude},{longitude}",
+            "radius": 5000,
+            "query": query,
+            "limit": 30,
+            "sort": "DISTANCE"
+        }
+
+        url = (
+            "https://places-api.foursquare.com/places/search?"
+            + urllib.parse.urlencode(params)
+        )
+
+        headers = {
+            "Authorization": f"Bearer {api_key.strip()}",
+            "X-Places-Api-Version": "2025-06-17",
+            "Accept": "application/json"
+        }
+
+        api_request = urllib.request.Request(
+            url,
+            headers=headers,
+            method="GET"
+        )
+
+        try:
+            with urllib.request.urlopen(
+                api_request,
+                timeout=20
+            ) as response:
+
+                data = json.loads(response.read().decode("utf-8"))
+
+            return Response(data)
+
+        except urllib.error.HTTPError as error:
+
+            error_body = error.read().decode(
+                "utf-8",
+                errors="replace"
+            )
+
+            print("FOURSQUARE HTTP ERROR:", error.code)
+            print("FOURSQUARE ERROR BODY:", error_body)
+
+            return Response(
+                {
+                    "error": "Foursquare API request failed.",
+                    "details": error_body
+                },
+                status=status.HTTP_502_BAD_GATEWAY
+            )
+
+        except Exception as error:
+
+            print("FOURSQUARE CONNECTION ERROR:", str(error))
+
+            return Response(
+                {
+                    "error": "Could not connect to Foursquare.",
+                    "details": str(error)
+                },
+                status=status.HTTP_502_BAD_GATEWAY
+            )

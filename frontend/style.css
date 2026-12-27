@@ -1790,3 +1790,26 @@ html[dir="rtl"] .language-switch {
         display: flex;
     }
 }
+.logout-button {
+    background: none;
+    border: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.3s ease;
+}
+
+.logout-button:hover {
+    color: #789477;
+}
+#profileMessage {
+    display: block !important;
+    min-height: 24px;
+    margin: 10px 0 !important;
+    color: #527d60 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
