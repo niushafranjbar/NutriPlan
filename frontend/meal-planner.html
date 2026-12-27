@@ -71,9 +71,13 @@
 </header>
 
     <main class="meal-page">
-
+<div class="meal-hero">
+    <div class="meal-hero-content">
+        <span class="meal-hero-label">YOUR DAILY NUTRITION</span>
         <h1>My Meal Planner</h1>
-        <p>Plan your meals and track your daily calories.</p>
+        <p>Plan your meals, track your calories and build healthier habits.</p>
+    </div>
+</div>
 
         <div class="meal-summary">
             <div>
@@ -91,6 +95,51 @@
                 <p id="caloriesRemaining">--</p>
             </div>
         </div>
+        <!-- DAILY NUTRITION GOALS -->
+
+<section class="nutrition-goals">
+
+    <h2>Daily Nutrition Goals</h2>
+    <p>Based on your profile and weight goal.</p>
+
+    <div class="nutrition-goal-grid">
+
+        <div class="nutrition-goal-card">
+            <h3>Protein Goal</h3>
+            <p><span id="proteinGoal">--</span> g</p>
+            <small>
+                Consumed: <span id="proteinConsumed">0</span> g
+            </small>
+            <small>
+                Remaining: <span id="proteinRemaining">--</span> g
+            </small>
+        </div>
+
+        <div class="nutrition-goal-card">
+            <h3>Carbs Goal</h3>
+            <p><span id="carbsGoal">--</span> g</p>
+            <small>
+                Consumed: <span id="carbsConsumed">0</span> g
+            </small>
+            <small>
+                Remaining: <span id="carbsRemaining">--</span> g
+            </small>
+        </div>
+
+        <div class="nutrition-goal-card">
+            <h3>Fat Goal</h3>
+            <p><span id="fatGoal">--</span> g</p>
+            <small>
+                Consumed: <span id="fatConsumed">0</span> g
+            </small>
+            <small>
+                Remaining: <span id="fatRemaining">--</span> g
+            </small>
+        </div>
+
+    </div>
+
+</section>
 <!-- FOOD DATABASE -->
 
 <section class="food-database">

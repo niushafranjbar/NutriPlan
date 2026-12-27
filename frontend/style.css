@@ -358,21 +358,62 @@ footer {
 
 .meal-page {
     min-height: 80vh;
-    padding: 60px 30px;
-    background: #f7f8f3;
+    padding: 45px 30px 65px;
+    background: #F5F4ED;
     text-align: center;
 }
 
-.meal-page h1 {
-    color: #263c32;
-    font-size: 32px;
-    margin-bottom: 10px;
+/* HERO HEADER */
+
+.meal-hero {
+    max-width: 1000px;
+    margin: 0 auto 35px;
+    padding: 42px 35px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #183D35, #527D60);
+    box-shadow: 0 12px 30px rgba(24, 61, 53, 0.15);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
 }
 
-.meal-page > p {
-    color: #777;
-    margin-bottom: 35px;
+.meal-hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 50%;
+    right: -65px;
+    top: -90px;
 }
+
+.meal-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.meal-hero-label {
+    color: #C5D9C5;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.meal-hero h1 {
+    color: #FFFFFF;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.meal-hero p {
+    color: #E0EADF;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* CALORIE SUMMARY */
 
 .meal-summary {
     max-width: 1000px;
@@ -383,23 +424,45 @@ footer {
 }
 
 .meal-summary > div {
-    background: white;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    background: #FFFFFF;
+    padding: 25px 20px;
+    border-radius: 18px;
+    border: 1px solid #E7ECE4;
+    box-shadow: 0 5px 18px rgba(24, 61, 53, 0.06);
+    transition: 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.meal-summary > div::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #183D35, #8BAF91);
+}
+
+.meal-summary > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(24, 61, 53, 0.11);
 }
 
 .meal-summary h3 {
-    color: #526c59;
-    font-size: 16px;
+    color: #52745A;
+    font-size: 15px;
+    margin-bottom: 12px;
 }
 
 .meal-summary p {
-    color: #263c32;
-    font-size: 27px;
-    font-weight: bold;
+    color: #183D35;
+    font-size: 30px;
+    font-weight: 700;
     margin-top: 12px;
 }
+
+/* MEAL CARDS */
 
 .meal-container {
     max-width: 1000px;
@@ -410,15 +473,16 @@ footer {
 }
 
 .meal-card {
-    background: white;
+    background: #FFFFFF;
     padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border-radius: 18px;
+    border: 1px solid #E7ECE4;
+    box-shadow: 0 5px 18px rgba(24, 61, 53, 0.06);
     text-align: left;
 }
 
 .meal-card h2 {
-    color: #263c32;
+    color: #183D35;
     margin-bottom: 20px;
 }
 
@@ -426,8 +490,8 @@ footer {
     width: 100%;
     padding: 12px;
     margin-bottom: 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    border: 1px solid #DCE5DA;
+    border-radius: 9px;
     font-size: 15px;
     box-sizing: border-box;
 }
@@ -435,57 +499,43 @@ footer {
 .meal-card button {
     width: 100%;
     padding: 12px;
-    background: #527d60;
+    background: #527D60;
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
     cursor: pointer;
     font-size: 15px;
     font-weight: bold;
+    transition: 0.2s ease;
 }
 
 .meal-card button:hover {
-    background: #3f664c;
+    background: #183D35;
 }
 
 .food-list {
     margin-top: 18px;
     padding-left: 20px;
-    color: #526c59;
+    color: #526C59;
 }
 
 .food-list li {
     margin-bottom: 10px;
 }
 
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
+/* RESPONSIVE */
 
 @media (max-width: 800px) {
-    .nav-links {
-        display: none;
+    .meal-page {
+        padding: 30px 18px 45px;
     }
 
-    .hero {
-        flex-direction: column;
-        padding: 50px 6%;
+    .meal-hero {
+        padding: 32px 25px;
     }
 
-    .hero h1 {
-        font-size: 45px;
-    }
-
-    .hero-image img {
-        height: 300px;
-    }
-
-    .feature-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .results-grid {
-        grid-template-columns: 1fr;
+    .meal-hero h1 {
+        font-size: 29px;
     }
 
     .meal-summary {
@@ -498,16 +548,16 @@ footer {
 }
 
 @media (max-width: 480px) {
-    .feature-container {
-        grid-template-columns: 1fr;
+    .meal-hero {
+        padding: 28px 20px;
     }
 
-    .navbar {
-        padding: 20px 5%;
-    }
-
-    .calculator-container h1 {
+    .meal-hero h1 {
         font-size: 25px;
+    }
+
+    .meal-hero p {
+        font-size: 13px;
     }
 }
 /* =========================
@@ -1812,4 +1862,177 @@ html[dir="rtl"] .language-switch {
     color: #527d60 !important;
     opacity: 1 !important;
     visibility: visible !important;
+}
+/* ==============================
+   DAILY NUTRITION GOALS
+============================== */
+
+.nutrition-goals {
+    background: linear-gradient(135deg, #F5F4ED 0%, #EAF0E7 100%);
+    padding: 32px;
+    margin: 35px 0;
+    border-radius: 24px;
+    border: 1px solid #E1E8DD;
+    box-shadow: 0 8px 25px rgba(24, 61, 53, 0.07);
+}
+
+.nutrition-goals h2 {
+    color: #183D35;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.nutrition-goals > p {
+    color: #789477;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.nutrition-goal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.nutrition-goal-card {
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    padding: 25px 23px;
+    border-radius: 20px;
+    border: 1px solid #E7ECE4;
+    box-shadow: 0 5px 16px rgba(24, 61, 53, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nutrition-goal-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #183D35, #8BAF91);
+}
+
+.nutrition-goal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(24, 61, 53, 0.12);
+}
+
+.nutrition-goal-card h3 {
+    color: #52745A;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.nutrition-goal-card > p {
+    color: #183D35;
+    font-size: 32px;
+    font-weight: 750;
+    margin-bottom: 20px;
+}
+
+.nutrition-goal-card small {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #718574;
+    font-size: 13px;
+    padding: 9px 0;
+    border-top: 1px solid #EDF1EA;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .nutrition-goal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .nutrition-goals {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    .nutrition-goals h2 {
+        font-size: 21px;
+    }
+
+    .nutrition-goal-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .nutrition-goal-card {
+        padding: 22px;
+    }
+}
+/* MATCH CALORIE SUMMARY WITH NUTRITION GOALS */
+
+.meal-summary {
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    gap: 22px;
+}
+
+.meal-summary > div {
+    min-height: 190px;
+    box-sizing: border-box;
+    padding: 32px 25px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.meal-summary h3 {
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.meal-summary p {
+    font-size: 32px;
+    margin: 0;
+}
+
+/* KEEP BOTH SECTIONS THE SAME WIDTH */
+
+.nutrition-goals {
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    box-sizing: border-box;
+}
+
+.nutrition-goal-card {
+    min-height: 190px;
+    box-sizing: border-box;
+}
+/* CALORIE SUMMARY OUTER CONTAINER */
+
+.meal-summary {
+    background: linear-gradient(135deg, #F5F4ED 0%, #EAF0E7 100%);
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid #E1E8DD;
+    box-shadow: 0 8px 25px rgba(24, 61, 53, 0.07);
+    box-sizing: border-box;
+    margin: 0 auto 35px;
+}
+
+.meal-summary > div {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@media (max-width: 800px) {
+    .meal-summary {
+        padding: 20px;
+    }
 }
