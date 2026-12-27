@@ -1,6 +1,6 @@
 from django.contrib import admin
 from .models import UserProfile, MealEntry, WeightEntry
-
+from .models import AnalyticsEvent
 
 @admin.register(UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
@@ -50,3 +50,23 @@ class WeightEntryAdmin(admin.ModelAdmin):
     list_filter = ("date",)
     date_hierarchy = "date"
     ordering = ("-date",)
+@admin.register(AnalyticsEvent)
+class AnalyticsEventAdmin(admin.ModelAdmin):
+    list_display = (
+        "event_type",
+        "page",
+        "user",
+        "visitor_id",
+        "created_at",
+    )
+    search_fields = (
+        "page",
+        "visitor_id",
+        "user__username",
+    )
+    list_filter = (
+        "event_type",
+        "created_at",
+    )
+    ordering = ("-created_at",)
+  

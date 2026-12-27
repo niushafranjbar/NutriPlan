@@ -8,7 +8,8 @@ from .views import (
     MealEntryDetailView,
     WeightEntryView,
     WeightEntryDetailView,
-    RestaurantSearchView
+    RestaurantSearchView,
+    AnalyticsEventView,
 )
 
 urlpatterns = [
@@ -24,4 +25,6 @@ urlpatterns = [
     path('weights/<int:pk>/', WeightEntryDetailView.as_view(), name='weight-delete'),
 
     path('restaurants/', RestaurantSearchView.as_view(), name='restaurant-search'),
+
+    path('analytics/events/', AnalyticsEventView.as_view(), name='analytics-events'),
 ]

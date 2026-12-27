@@ -63,3 +63,18 @@ class WeightEntry(models.Model):
 
     def __str__(self):
         return f"{self.weight} kg - {self.user.username}"
+
+class AnalyticsEvent(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+    visitor_id = models.CharField(max_length=100, blank=True)
+    event_type = models.CharField(max_length=50)
+    page = models.CharField(max_length=200, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.event_type} - {self.page}"

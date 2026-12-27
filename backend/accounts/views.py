@@ -13,7 +13,7 @@ from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.authtoken.models import Token
 
-from .models import UserProfile, MealEntry, WeightEntry
+from .models import UserProfile, MealEntry, WeightEntry, AnalyticsEvent
 from .serializers import (
     UserProfileSerializer,
     UserRegistrationSerializer,
@@ -363,3 +363,43 @@ class RestaurantSearchView(APIView):
                 },
                 status=status.HTTP_502_BAD_GATEWAY
             )
+class AnalyticsEventView(APIView):
+
+    permission_classes = []
+
+    def post(self, request):
+        event_type = request.data.get("event_type", "page_view")
+        page = request.data.get("page", "")
+        visitor_id = request.data.get("visitor_id", "")
+
+        allowed_events = ["page_view", "feature_use"]
+
+        if event_type not in allowed_events:
+            return Response(
+                {"error": "Invalid event type."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if not isinstance(page, str) or len(page) > 200:
+            return Response(
+                {"error": "Invalid page."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if not isinstance(visitor_id, str) or len(visitor_id) > 100:
+            return Response(
+                {"error": "Invalid visitor ID."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        AnalyticsEvent.objects.create(
+            user=request.user if request.user.is_authenticated else None,
+            visitor_id=visitor_id,
+            event_type=event_type,
+            page=page
+        )
+
+        return Response(
+            {"message": "Event recorded."},
+            status=status.HTTP_201_CREATED
+        )        

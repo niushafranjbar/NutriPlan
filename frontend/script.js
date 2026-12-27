@@ -1,3 +1,54 @@
+// NUTRIPLAN — WEBSITE ANALYTICS
+
+(function () {
+    const ANALYTICS_API =
+        "https://nutriplan-b88a.onrender.com/api/analytics/events/";
+
+    let visitorId = localStorage.getItem("nutriplanVisitorId");
+
+    if (!visitorId) {
+        visitorId = (
+            window.crypto && crypto.randomUUID
+                ? crypto.randomUUID()
+                : "visitor-" + Date.now() + "-" + Math.random().toString(36).slice(2)
+        );
+
+        localStorage.setItem("nutriplanVisitorId", visitorId);
+    }
+
+    async function recordPageVisit() {
+        const token = localStorage.getItem("authToken");
+
+        const headers = {
+            "Content-Type": "application/json"
+        };
+
+        if (token) {
+            headers["Authorization"] = "Token " + token;
+        }
+
+        try {
+            const response = await fetch(ANALYTICS_API, {
+                method: "POST",
+                headers: headers,
+                body: JSON.stringify({
+                    event_type: "page_view",
+                    page: window.location.pathname,
+                    visitor_id: visitorId
+                })
+            });
+
+            if (!response.ok) {
+                console.error("Analytics error:", response.status);
+            }
+
+        } catch (error) {
+            console.error("Analytics connection error:", error);
+        }
+    }
+
+    recordPageVisit();
+})();
 // SMOOTH SCROLLING
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {
