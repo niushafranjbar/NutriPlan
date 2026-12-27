@@ -170,8 +170,8 @@ python manage.py runserver
 این پروژه توسط چهار دانشجو توسعه داده شده است:
 
 - Niusha Fallah Ranjbar
-- Hana Mahlooji
 - Avin Samadi
+- Hana Mahlooji
 - Sonia Bakhtiari
 
 ---
