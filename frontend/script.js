@@ -38,7 +38,7 @@ function showProfileMessage(text) {
 
         try {
             const response = await fetch(
-                "http://127.0.0.1:8000/api/profile/",
+                "https://nutriplan-b88a.onrender.com/api/profile/",
                 {
                     method: "GET",
                     headers: {
@@ -117,7 +117,7 @@ function showProfileMessage(text) {
         try {
 
             const response = await fetch(
-                "http://127.0.0.1:8000/api/profile/",
+                "https://nutriplan-b88a.onrender.com/api/profile/",
                 {
                     method: "PUT",
                     headers: {
@@ -178,7 +178,7 @@ if (calculatorContent) {
         try {
 
             const response = await fetch(
-                "http://127.0.0.1:8000/api/profile/",
+                "https://nutriplan-b88a.onrender.com/api/profile/",
                 {
                     method: "GET",
                     headers: {
@@ -380,7 +380,7 @@ if (mealContainer) {
     }
   // BACKEND CONNECTION
 
-    const API_URL = "http://127.0.0.1:8000/api/meals/";
+    const API_URL = "https://nutriplan-b88a.onrender.com/api/meals/";
 
     function getAuthHeaders() {
         const token = localStorage.getItem("authToken");
@@ -1247,7 +1247,7 @@ maplibregl.setRTLTextPlugin(
         const selectedCuisine = cuisineFilter.value || "All";
 
         const apiURL =
-            `http://127.0.0.1:8000/api/restaurants/` +
+            `https://nutriplan-b88a.onrender.com/api/restaurants/` +
             `?latitude=${latitude}` +
             `&longitude=${longitude}` +
             `&cuisine=${encodeURIComponent(selectedCuisine)}`;
@@ -1562,7 +1562,7 @@ if (loginForm) {
         }
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/api/login/", {
+            const response = await fetch("https://nutriplan-b88a.onrender.com/api/login/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -1617,7 +1617,7 @@ if (signupForm) {
         }
 console.log("Username being sent:", username);
         try {
-            const response = await fetch("http://127.0.0.1:8000/api/register/", {
+            const response = await fetch("https://nutriplan-b88a.onrender.com/api/register/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -1660,7 +1660,7 @@ if (weightForm) {
     const weightInput = document.getElementById("weightInput");
     const weightHistory = document.getElementById("weightHistory");
 
-    const WEIGHT_API = "http://127.0.0.1:8000/api/weights/";
+    const WEIGHT_API = "https://nutriplan-b88a.onrender.com/api/weights/";
     let weights = [];
     let weightChart = null;
 
@@ -1676,7 +1676,7 @@ async function loadCalorieGoal() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:8000/api/profile/",
+            "https://nutriplan-b88a.onrender.com/api/profile/",
             {
                 method: "GET",
                 headers: {
