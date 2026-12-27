@@ -86,36 +86,43 @@ class UserRegistrationView(APIView):
             status=status.HTTP_400_BAD_REQUEST
         )
 
-
 class UserLoginView(APIView):
 
     permission_classes = []
 
     def post(self, request):
-        email = request.data.get('username')
+        email = (request.data.get('username') or '').strip()
         password = request.data.get('password')
 
         User = get_user_model()
 
-        try:
-            user_obj = User.objects.get(email=email)
-        except User.DoesNotExist:
+        users = User.objects.filter(email__iexact=email)
+
+        authenticated_users = []
+
+        for user_obj in users:
+            user = authenticate(
+                request,
+                username=user_obj.username,
+                password=password
+            )
+
+            if user is not None:
+                authenticated_users.append(user)
+
+        if len(authenticated_users) == 0:
             return Response(
                 {'error': 'Invalid email or password'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        user = authenticate(
-            request,
-            username=user_obj.username,
-            password=password
-        )
-
-        if user is None:
+        if len(authenticated_users) > 1:
             return Response(
-                {'error': 'Invalid email or password'},
+                {'error': 'Multiple accounts match these credentials. Please contact support.'},
                 status=status.HTTP_400_BAD_REQUEST
             )
+
+        user = authenticated_users[0]
 
         token, created = Token.objects.get_or_create(user=user)
 
@@ -125,7 +132,6 @@ class UserLoginView(APIView):
             'email': user.email,
             'name': user.first_name
         })
-
 
 class MealEntryView(APIView):
 
