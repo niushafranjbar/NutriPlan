@@ -2,3 +2,6 @@ Django
 python-dotenv
 django-cors-headers
 djangorestframework
+gunicorn
+dj-database-url
+psycopg[binary]
