@@ -424,5 +424,35 @@
       <footer class="admin-footer">© 2026 NutriPlan · Admin Dashboard</footer>
     </main>
   </div>
+<script>
+const API_URL = "https://nutriplan-b88a.onrender.com/api/admin/dashboard/";
+
+const token = localStorage.getItem("authToken");
+
+async function loadAdminDashboard() {
+    try {
+        const response = await fetch(API_URL, {
+            method: "GET",
+            headers: {
+                "Authorization": `Token ${token}`,
+                "Content-Type": "application/json"
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Dashboard data could not be loaded");
+        }
+
+        const data = await response.json();
+
+        console.log("Dashboard data:", data);
+
+    } catch (error) {
+        console.error("Dashboard Error:", error);
+    }
+}
+
+loadAdminDashboard();
+</script>
 </body>
 </html>

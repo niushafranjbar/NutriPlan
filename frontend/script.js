@@ -1617,29 +1617,50 @@ if (loginForm) {
         }
 
         try {
-            const response = await fetch("https://nutriplan-b88a.onrender.com/api/login/", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    username: email,
-                    password: password
-                })
-            });
+            const response = await fetch(
+                "https://nutriplan-b88a.onrender.com/api/login/",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username: email,
+                        password: password
+                    })
+                }
+            );
 
             const data = await response.json();
 
             if (!response.ok) {
-                alert("Invalid email or password.");
+                alert(data.error || "Invalid email or password.");
                 return;
             }
 
             localStorage.setItem("authToken", data.token);
-             alert("Login successful!");
-             if (profileNavLink) {
-    profileNavLink.style.display = "inline-block";
-}
+
+            if (profileNavLink) {
+                profileNavLink.style.display = "inline-block";
+            }
+
+            // CHECK ADMIN ACCESS
+
+            const adminResponse = await fetch(
+                "https://nutriplan-b88a.onrender.com/api/admin/dashboard/",
+                {
+                    headers: {
+                        "Authorization": "Token " + data.token
+                    }
+                }
+            );
+
+            if (adminResponse.ok) {
+                window.location.href = "admin-dashboard.html";
+                return;
+            }
+
+            alert("Login successful!");
 
         } catch (error) {
             alert("Could not connect to the server.");
