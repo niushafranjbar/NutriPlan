@@ -6,8 +6,8 @@
   <meta name="description" content="NutriPlan administration dashboard">
   <title>Admin Dashboard | NutriPlan</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
-    /* NutriPlan admin styles — aligned with the main website design */
     :root {
       --admin-green: #183D35;
       --admin-green-2: #527D60;
@@ -24,6 +24,7 @@
 
     * { box-sizing: border-box; }
     html { min-height: 100%; }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -32,6 +33,7 @@
       font-family: Arial, sans-serif;
       font-size: 14px;
     }
+
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; }
 
@@ -40,6 +42,7 @@
       display: grid;
       grid-template-columns: 248px minmax(0, 1fr);
     }
+
     .admin-sidebar {
       background: #FFFFFF;
       color: var(--admin-text);
@@ -49,6 +52,7 @@
       gap: 34px;
       border-right: 1px solid var(--admin-border);
     }
+
     .admin-brand {
       display: inline-block;
       padding: 0 12px;
@@ -57,7 +61,9 @@
       font-weight: 700;
       letter-spacing: -.7px;
     }
+
     .admin-brand span { color: var(--admin-sage); }
+
     .admin-side-label {
       color: #92988F;
       padding: 0 12px;
@@ -67,7 +73,9 @@
       letter-spacing: 1.2px;
       text-transform: uppercase;
     }
+
     .admin-nav { display: grid; gap: 6px; }
+
     .admin-nav a {
       display: flex;
       align-items: center;
@@ -78,18 +86,22 @@
       font-size: 14px;
       transition: background .2s ease, color .2s ease;
     }
+
     .admin-nav a:hover,
     .admin-nav a.active {
       background: #EEF2EB;
       color: var(--admin-green);
       font-weight: 700;
     }
+
     .admin-nav .nav-icon {
       width: 22px;
       text-align: center;
       color: var(--admin-green-2);
       font-size: 17px;
+      flex-shrink: 0;
     }
+
     .admin-sidebar-bottom {
       margin-top: auto;
       padding: 15px 12px 0;
@@ -98,6 +110,7 @@
       font-size: 12px;
       line-height: 1.7;
     }
+
     .admin-sidebar-bottom strong { color: var(--admin-green); }
 
     .admin-main {
@@ -107,6 +120,7 @@
       margin: 0 auto;
       padding: 30px clamp(18px, 4vw, 48px) 42px;
     }
+
     .admin-topbar {
       display: flex;
       justify-content: space-between;
@@ -114,7 +128,13 @@
       gap: 20px;
       margin-bottom: 32px;
     }
-    .admin-breadcrumb { color: var(--admin-muted); font-size: 13px; margin-bottom: 7px; }
+
+    .admin-breadcrumb {
+      color: var(--admin-muted);
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
     .admin-heading {
       margin: 0;
       color: var(--admin-green);
@@ -122,7 +142,13 @@
       line-height: 1.2;
       font-weight: 700;
     }
-    .admin-top-actions { display: flex; align-items: center; gap: 12px; }
+
+    .admin-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .admin-status {
       display: inline-flex;
       align-items: center;
@@ -135,7 +161,22 @@
       font-size: 12px;
       white-space: nowrap;
     }
-    .admin-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #D5A34D; }
+
+    .admin-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #D5A34D;
+    }
+
+    .admin-status.connected .admin-status-dot {
+      background: #4B9B65;
+    }
+
+    .admin-status.error .admin-status-dot {
+      background: #C75B50;
+    }
+
     .admin-avatar {
       width: 40px;
       height: 40px;
@@ -149,22 +190,52 @@
 
     .admin-welcome { margin-bottom: 22px; }
     .admin-welcome .panel-title { font-size: 21px; }
-    .admin-welcome p { margin: 8px 0 0; color: var(--admin-muted); font-size: 14px; line-height: 1.6; }
+
+    .admin-welcome p {
+      margin: 8px 0 0;
+      color: var(--admin-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
     .admin-stats {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
       margin-bottom: 22px;
     }
+
     .admin-card {
       background: var(--admin-surface);
       border: 1px solid rgba(228, 231, 223, .95);
       border-radius: var(--admin-radius);
       box-shadow: var(--admin-shadow);
     }
-    .stat-card { padding: 22px 20px; min-height: 145px; }
-    .stat-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .stat-label { color: #667068; font-size: 13px; font-weight: 600; }
+
+    .stat-card {
+      padding: 22px 20px;
+      min-height: 145px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 25px rgba(24, 61, 53, .09);
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-label {
+      color: #667068;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
     .stat-icon {
       width: 38px;
       height: 38px;
@@ -175,6 +246,7 @@
       color: var(--admin-green);
       font-size: 18px;
     }
+
     .stat-value {
       margin-top: 17px;
       color: var(--admin-green);
@@ -182,7 +254,12 @@
       line-height: 1;
       font-weight: 700;
     }
-    .stat-note { margin-top: 10px; color: #8A908A; font-size: 11px; }
+
+    .stat-note {
+      margin-top: 10px;
+      color: #8A908A;
+      font-size: 11px;
+    }
 
     .admin-grid {
       display: grid;
@@ -190,7 +267,9 @@
       gap: 18px;
       margin-bottom: 18px;
     }
+
     .panel { padding: 23px; min-width: 0; }
+
     .panel-header {
       display: flex;
       justify-content: space-between;
@@ -198,8 +277,20 @@
       gap: 14px;
       margin-bottom: 20px;
     }
-    .panel-title { margin: 0; color: var(--admin-green); font-size: 18px; font-weight: 700; }
-    .panel-subtitle { margin: 6px 0 0; color: var(--admin-muted); font-size: 12px; }
+
+    .panel-title {
+      margin: 0;
+      color: var(--admin-green);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .panel-subtitle {
+      margin: 6px 0 0;
+      color: var(--admin-muted);
+      font-size: 12px;
+    }
+
     .period-label {
       border: 1px solid var(--admin-border);
       border-radius: 8px;
@@ -209,6 +300,7 @@
       white-space: nowrap;
       background: #FFFFFF;
     }
+
     .traffic-placeholder {
       min-height: 245px;
       border: 1px dashed #C9D5C9;
@@ -221,8 +313,18 @@
       text-align: center;
       padding: 24px;
     }
-    .traffic-placeholder-icon { font-size: 30px; color: var(--admin-sage); margin-bottom: 10px; }
-    .traffic-placeholder strong { color: var(--admin-green); font-size: 14px; }
+
+    .traffic-placeholder-icon {
+      font-size: 30px;
+      color: var(--admin-sage);
+      margin-bottom: 10px;
+    }
+
+    .traffic-placeholder strong {
+      color: var(--admin-green);
+      font-size: 14px;
+    }
+
     .traffic-placeholder span {
       max-width: 340px;
       margin-top: 7px;
@@ -230,16 +332,62 @@
       font-size: 12px;
       line-height: 1.7;
     }
-    .traffic-legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 15px; color: var(--admin-muted); font-size: 11px; }
-    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
-    .legend-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--admin-sage); }
+
+    .traffic-legend {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+      color: var(--admin-muted);
+      font-size: 11px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--admin-sage);
+    }
+
     .legend-dot.secondary { background: var(--admin-green-2); }
 
     .pages-list { display: grid; gap: 17px; }
-    .page-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
-    .page-name { font-size: 13px; font-weight: 700; color: var(--admin-text); }
-    .page-path { display: block; color: #929A94; font-size: 11px; margin-top: 4px; }
-    .page-views { color: var(--admin-green-2); font-size: 12px; font-weight: 700; }
+
+    .page-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .page-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--admin-text);
+      overflow-wrap: anywhere;
+    }
+
+    .page-path {
+      display: block;
+      color: #929A94;
+      font-size: 11px;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .page-views {
+      color: var(--admin-green-2);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
     .empty-inline {
       padding: 25px 14px;
       text-align: center;
@@ -249,7 +397,54 @@
       font-size: 12px;
       line-height: 1.7;
     }
+
     .activity-panel { margin-bottom: 18px; }
+
+    .activity-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 14px;
+      border-radius: 11px;
+      background: #FAFBF8;
+    }
+
+    .activity-item-icon {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--admin-sage-light);
+      color: var(--admin-green);
+    }
+
+    .activity-item-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .activity-item-title {
+      color: var(--admin-green);
+      font-weight: 700;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .activity-item-meta {
+      margin-top: 5px;
+      color: var(--admin-muted);
+      font-size: 11px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
     .activity-empty {
       display: flex;
       align-items: center;
@@ -261,6 +456,7 @@
       font-size: 13px;
       line-height: 1.6;
     }
+
     .activity-empty-icon {
       width: 40px;
       height: 40px;
@@ -272,56 +468,145 @@
       color: var(--admin-green);
       font-size: 18px;
     }
-    .admin-footer { padding: 8px 2px 0; color: #929A94; text-align: center; font-size: 11px; }
+
+    .admin-footer {
+      padding: 8px 2px 0;
+      color: #929A94;
+      text-align: center;
+      font-size: 11px;
+    }
 
     @media (max-width: 1050px) {
-      .admin-shell { grid-template-columns: 220px minmax(0, 1fr); }
-      .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-shell {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+
+      .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .admin-grid { grid-template-columns: 1fr; }
     }
+
     @media (max-width: 700px) {
       .admin-shell { display: block; }
-      .admin-sidebar { padding: 16px; gap: 14px; }
-      .admin-sidebar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .admin-brand { padding: 0; font-size: 23px; }
-      .admin-side-label, .admin-sidebar-bottom { display: none; }
-      .admin-nav { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
-      .admin-nav a { flex: 0 0 auto; padding: 9px 11px; font-size: 12px; }
+
+      .admin-sidebar {
+        padding: 16px;
+        gap: 14px;
+      }
+
+      .admin-sidebar-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .admin-brand {
+        padding: 0;
+        font-size: 23px;
+      }
+
+      .admin-side-label,
+      .admin-sidebar-bottom { display: none; }
+
+      .admin-nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 2px;
+      }
+
+      .admin-nav a {
+        flex: 0 0 auto;
+        padding: 9px 11px;
+        font-size: 12px;
+      }
+
       .admin-nav .nav-icon { font-size: 14px; }
+
       .admin-main { padding: 23px 15px 30px; }
-      .admin-topbar { align-items: flex-start; margin-bottom: 25px; }
+
+      .admin-topbar {
+        align-items: flex-start;
+        margin-bottom: 25px;
+      }
+
       .admin-status { display: none; }
       .admin-stats { gap: 11px; }
-      .stat-card { padding: 16px; min-height: 130px; }
+
+      .stat-card {
+        padding: 16px;
+        min-height: 130px;
+      }
+
       .stat-value { font-size: 27px; }
       .panel { padding: 18px; }
+
       .traffic-placeholder { min-height: 210px; }
     }
+
     @media (max-width: 390px) {
       .admin-stats { grid-template-columns: 1fr; }
       .stat-card { min-height: 115px; }
+
       .admin-topbar { gap: 10px; }
-      .admin-avatar { width: 35px; height: 35px; }
+
+      .admin-avatar {
+        width: 35px;
+        height: 35px;
+      }
+
       .panel-header { flex-direction: column; }
     }
   </style>
 </head>
+
 <body>
   <div class="admin-shell">
+
     <aside class="admin-sidebar" aria-label="Admin navigation">
+
       <div class="admin-sidebar-top">
-        <a class="admin-brand" href="index.html">Nutri<span>Plan</span></a>
+        <a class="admin-brand" href="index.html">
+          Nutri<span>Plan</span>
+        </a>
       </div>
 
       <div>
         <p class="admin-side-label">Workspace</p>
+
         <nav class="admin-nav">
-          <a class="active" href="admin-dashboard.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span> Dashboard</a>
-          <a href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span> Website</a>
-          <a href="profile.html"><span class="nav-icon" aria-hidden="true">◎</span> Profile</a>
-          <a href="recipes.html"><span class="nav-icon" aria-hidden="true">♧</span> Recipes</a>
-          <a href="meal-planner.html"><span class="nav-icon" aria-hidden="true">▤</span> Meal Planner</a>
-          <a href="progress.html"><span class="nav-icon" aria-hidden="true">↗</span> Progress</a>
+          <a class="active" href="admin-dashboard.html" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">▦</span>
+            Dashboard
+          </a>
+
+          <a href="index.html">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            Website
+          </a>
+
+          <a href="profile.html">
+            <span class="nav-icon" aria-hidden="true">◎</span>
+            Profile
+          </a>
+
+          <a href="recipes.html">
+            <span class="nav-icon" aria-hidden="true">♧</span>
+            Recipes
+          </a>
+
+          <a href="meal-planner.html">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            Meal Planner
+          </a>
+
+          <a href="progress.html">
+            <span class="nav-icon" aria-hidden="true">↗</span>
+            Progress
+          </a>
         </nav>
       </div>
 
@@ -329,130 +614,453 @@
         <strong>NutriPlan Admin</strong><br>
         Website overview and activity
       </div>
+
     </aside>
 
     <main class="admin-main">
+
       <header class="admin-topbar">
+
         <div>
           <div class="admin-breadcrumb">Workspace / Overview</div>
           <h1 class="admin-heading">Admin Dashboard</h1>
         </div>
+
         <div class="admin-top-actions">
-          <div class="admin-status"><span class="admin-status-dot" aria-hidden="true"></span> Waiting for data connection</div>
+
+          <div class="admin-status" id="connection-status">
+            <span class="admin-status-dot" aria-hidden="true"></span>
+            <span id="connection-text">Connecting to server...</span>
+          </div>
+
           <div class="admin-avatar" aria-label="Administrator">A</div>
+
         </div>
+
       </header>
 
       <section class="admin-welcome" aria-labelledby="overview-title">
         <h2 class="panel-title" id="overview-title">Website Overview</h2>
-        <p>Monitor your website performance and visitor activity in one place.</p>
+        <p>Monitor your website performance and activity in one place.</p>
       </section>
 
-      <!-- KPI cards: values are intentionally empty until the backend API is connected. -->
+      <!-- Real statistics from backend -->
+
       <section class="admin-stats" aria-label="Website statistics">
-        <article class="admin-card stat-card" id="total-users-card">
-          <div class="stat-top"><span class="stat-label">Total Users</span><span class="stat-icon" aria-hidden="true">♙</span></div>
+
+        <article class="admin-card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Users</span>
+            <span class="stat-icon" aria-hidden="true">♙</span>
+          </div>
+
           <div class="stat-value" id="total-users">—</div>
-          <div class="stat-note">Registered users · Awaiting API data</div>
+          <div class="stat-note">Registered users</div>
         </article>
-        <article class="admin-card stat-card" id="total-visitors-card">
-          <div class="stat-top"><span class="stat-label">Total Visitors</span><span class="stat-icon" aria-hidden="true">◉</span></div>
-          <div class="stat-value" id="total-visitors">—</div>
-          <div class="stat-note">Website visitors · Awaiting API data</div>
+
+        <article class="admin-card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Meals</span>
+            <span class="stat-icon" aria-hidden="true">♧</span>
+          </div>
+
+          <div class="stat-value" id="total-meals">—</div>
+          <div class="stat-note">Recorded meal entries</div>
         </article>
-        <article class="admin-card stat-card" id="page-views-card">
-          <div class="stat-top"><span class="stat-label">Page Views</span><span class="stat-icon" aria-hidden="true">▤</span></div>
+
+        <article class="admin-card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Page Views</span>
+            <span class="stat-icon" aria-hidden="true">▤</span>
+          </div>
+
           <div class="stat-value" id="page-views">—</div>
-          <div class="stat-note">Total page views · Awaiting API data</div>
+          <div class="stat-note">Total recorded page views</div>
         </article>
-        <article class="admin-card stat-card" id="active-users-card">
-          <div class="stat-top"><span class="stat-label">Active Users</span><span class="stat-icon" aria-hidden="true">⌁</span></div>
-          <div class="stat-value" id="active-users">—</div>
-          <div class="stat-note">Active users · Awaiting API data</div>
+
+        <article class="admin-card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Feature Uses</span>
+            <span class="stat-icon" aria-hidden="true">⌁</span>
+          </div>
+
+          <div class="stat-value" id="feature-uses">—</div>
+          <div class="stat-note">Recorded feature interactions</div>
         </article>
+
       </section>
 
       <section class="admin-grid" aria-label="Traffic and popular pages">
+
         <article class="admin-card panel" id="traffic-section">
+
           <div class="panel-header">
             <div>
               <h2 class="panel-title">Website Traffic</h2>
               <p class="panel-subtitle">Visitor and page-view trends</p>
             </div>
+
             <span class="period-label">Overview</span>
           </div>
-          <div class="traffic-placeholder" id="traffic-chart" role="img" aria-label="Website traffic chart will appear when analytics data is connected">
+
+          <div class="traffic-placeholder" id="traffic-chart">
+
             <div class="traffic-placeholder-icon" aria-hidden="true">⌁</div>
-            <strong>Traffic chart will appear here</strong>
-            <span>No analytics data is connected yet. Connect the backend analytics endpoint to display visitor and page-view trends.</span>
+
+            <strong>Traffic chart coming soon</strong>
+
+            <span>
+              The current dashboard API provides total counts but does not
+              yet provide daily or weekly traffic data.
+            </span>
+
           </div>
-          <div class="traffic-legend" aria-label="Chart series">
-            <span class="legend-item"><span class="legend-dot"></span> Visitors</span>
-            <span class="legend-item"><span class="legend-dot secondary"></span> Page Views</span>
+
+          <div class="traffic-legend">
+            <span class="legend-item">
+              <span class="legend-dot"></span>
+              Visitors
+            </span>
+
+            <span class="legend-item">
+              <span class="legend-dot secondary"></span>
+              Page Views
+            </span>
           </div>
+
         </article>
 
         <article class="admin-card panel" id="popular-pages-section">
+
           <div class="panel-header">
             <div>
               <h2 class="panel-title">Most Visited Pages</h2>
               <p class="panel-subtitle">Pages with the highest traffic</p>
             </div>
           </div>
+
           <div class="pages-list" id="most-visited-pages">
-            <div class="empty-inline" id="pages-empty-state">Page statistics will be displayed here after analytics data is connected.</div>
+
+            <div class="empty-inline" id="pages-empty-state">
+              Loading page statistics...
+            </div>
+
           </div>
+
         </article>
+
       </section>
 
       <section class="admin-card panel activity-panel" id="recent-activity-section">
+
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Recent Activity</h2>
             <p class="panel-subtitle">Latest events across your website</p>
           </div>
         </div>
-        <div class="activity-empty" id="recent-activity">
-          <div class="activity-empty-icon" aria-hidden="true">◷</div>
-          <div>
-            <strong style="display:block; color:var(--admin-green); margin-bottom:3px;">No activity to show yet</strong>
-            Activity records will appear here when the backend activity endpoint is connected.
+
+        <div id="recent-activity">
+
+          <div class="activity-empty">
+            <div class="activity-empty-icon" aria-hidden="true">◷</div>
+
+            <div>
+              <strong style="display:block; color:var(--admin-green); margin-bottom:3px;">
+                Loading activity...
+              </strong>
+
+              Activity records are being retrieved from the backend.
+            </div>
           </div>
+
         </div>
+
       </section>
 
-      <footer class="admin-footer">© 2026 NutriPlan · Admin Dashboard</footer>
+      <footer class="admin-footer">
+        © 2026 NutriPlan · Admin Dashboard
+      </footer>
+
     </main>
+
   </div>
-<script>
-const API_URL = "https://nutriplan-b88a.onrender.com/api/admin/dashboard/";
 
-const token = localStorage.getItem("authToken");
+  <script>
+    const API_URL =
+      "https://nutriplan-b88a.onrender.com/api/admin/dashboard/";
 
-async function loadAdminDashboard() {
-    try {
+    const token = localStorage.getItem("authToken");
+
+    // Update connection status
+
+    function setConnectionStatus(message, state = "") {
+      const status = document.getElementById("connection-status");
+      const text = document.getElementById("connection-text");
+
+      text.textContent = message;
+
+      status.classList.remove("connected", "error");
+
+      if (state) {
+        status.classList.add(state);
+      }
+    }
+
+    // Safely display numbers
+
+    function formatNumber(value) {
+      const number = Number(value);
+
+      if (!Number.isFinite(number)) {
+        return "0";
+      }
+
+      return number.toLocaleString();
+    }
+
+    // Update a statistic card
+
+    function updateStat(elementId, value) {
+      const element = document.getElementById(elementId);
+
+      if (element) {
+        element.textContent = formatNumber(value);
+      }
+    }
+
+    // Display popular pages
+
+    function renderPopularPages(pages) {
+      const container = document.getElementById("most-visited-pages");
+
+      container.replaceChildren();
+
+      if (!Array.isArray(pages) || pages.length === 0) {
+        const empty = document.createElement("div");
+
+        empty.className = "empty-inline";
+        empty.textContent = "No page statistics available yet.";
+
+        container.appendChild(empty);
+        return;
+      }
+
+      pages.forEach((page) => {
+        const row = document.createElement("div");
+        row.className = "page-row";
+
+        const info = document.createElement("div");
+
+        const name = document.createElement("div");
+        name.className = "page-name";
+
+        const pageName =
+          page.page ||
+          page.page_name ||
+          page.name ||
+          page.title ||
+          page.path ||
+          "Unknown page";
+
+        name.textContent = pageName;
+
+        const path = document.createElement("span");
+        path.className = "page-path";
+
+        path.textContent = page.path || page.url || "";
+
+        info.appendChild(name);
+        info.appendChild(path);
+
+        const views = document.createElement("span");
+        views.className = "page-views";
+
+        const viewCount =
+          page.views ??
+          page.total_views ??
+          page.count ??
+          page.total ??
+          0;
+
+        views.textContent = formatNumber(viewCount) + " views";
+
+        row.appendChild(info);
+        row.appendChild(views);
+
+        container.appendChild(row);
+      });
+    }
+
+    // Display recent activity
+
+    function renderRecentActivity(activities) {
+      const container = document.getElementById("recent-activity");
+
+      container.replaceChildren();
+
+      if (!Array.isArray(activities) || activities.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "activity-empty";
+
+        const icon = document.createElement("div");
+        icon.className = "activity-empty-icon";
+        icon.textContent = "◷";
+
+        const message = document.createElement("div");
+
+        const heading = document.createElement("strong");
+        heading.style.display = "block";
+        heading.style.color = "var(--admin-green)";
+        heading.style.marginBottom = "3px";
+        heading.textContent = "No activity to show yet";
+
+        const description = document.createElement("span");
+        description.textContent =
+          "Activity records will appear here when events are recorded.";
+
+        message.appendChild(heading);
+        message.appendChild(description);
+
+        empty.appendChild(icon);
+        empty.appendChild(message);
+
+        container.appendChild(empty);
+        return;
+      }
+
+      const list = document.createElement("div");
+      list.className = "activity-list";
+
+      activities.forEach((activity) => {
+        const item = document.createElement("div");
+        item.className = "activity-item";
+
+        const icon = document.createElement("div");
+        icon.className = "activity-item-icon";
+        icon.textContent = "◷";
+
+        const content = document.createElement("div");
+        content.className = "activity-item-content";
+
+        const title = document.createElement("div");
+        title.className = "activity-item-title";
+
+        title.textContent =
+          activity.event ||
+          activity.event_type ||
+          activity.action ||
+          activity.title ||
+          activity.name ||
+          "Website activity";
+
+        const meta = document.createElement("div");
+        meta.className = "activity-item-meta";
+
+        const details = [
+          activity.username || activity.user || "",
+          activity.page || activity.path || "",
+          activity.timestamp || activity.created_at || activity.date || ""
+        ].filter(Boolean);
+
+        meta.textContent = details.join(" · ") || "Activity recorded";
+
+        content.appendChild(title);
+        content.appendChild(meta);
+
+        item.appendChild(icon);
+        item.appendChild(content);
+
+        list.appendChild(item);
+      });
+
+      container.appendChild(list);
+    }
+
+    // Load dashboard data from Django API
+
+    async function loadAdminDashboard() {
+
+      if (!token) {
+        setConnectionStatus("Authentication required", "error");
+
+        document.getElementById("pages-empty-state").textContent =
+          "Please log in with an administrator account.";
+
+        document.getElementById("recent-activity").textContent =
+          "Administrator authentication is required.";
+
+        return;
+      }
+
+      try {
+        setConnectionStatus("Connecting to server...");
+
         const response = await fetch(API_URL, {
-            method: "GET",
-            headers: {
-                "Authorization": `Token ${token}`,
-                "Content-Type": "application/json"
-            }
+          method: "GET",
+
+          headers: {
+            "Authorization": `Token ${token}`,
+            "Content-Type": "application/json"
+          }
         });
 
+        if (response.status === 401 || response.status === 403) {
+          setConnectionStatus("Access denied", "error");
+
+          document.getElementById("pages-empty-state").textContent =
+            "Your administrator session is invalid or has expired.";
+
+          document.getElementById("recent-activity").textContent =
+            "Please log in again with an administrator account.";
+
+          return;
+        }
+
         if (!response.ok) {
-            throw new Error("Dashboard data could not be loaded");
+          throw new Error(
+            `Server returned status ${response.status}`
+          );
         }
 
         const data = await response.json();
 
         console.log("Dashboard data:", data);
 
-    } catch (error) {
-        console.error("Dashboard Error:", error);
-    }
-}
+        // Update statistic cards
 
-loadAdminDashboard();
-</script>
+        updateStat("total-users", data.total_users);
+        updateStat("total-meals", data.total_meals);
+        updateStat("page-views", data.total_page_views);
+        updateStat("feature-uses", data.total_feature_uses);
+
+        // Update popular pages and recent activity
+
+        renderPopularPages(data.popular_pages);
+        renderRecentActivity(data.recent_activity);
+
+        // Update connection status
+
+        setConnectionStatus("Connected to backend", "connected");
+
+      } catch (error) {
+
+        console.error("Dashboard Error:", error);
+
+        setConnectionStatus("Connection failed", "error");
+
+        document.getElementById("pages-empty-state").textContent =
+          "Could not load page statistics. Please try again later.";
+
+        document.getElementById("recent-activity").textContent =
+          "Could not load recent activity from the server.";
+
+      }
+    }
+
+    loadAdminDashboard();
+  </script>
+
 </body>
 </html>
+

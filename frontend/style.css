@@ -4693,4 +4693,23 @@ html[data-theme="dark"] td {
 html[data-theme="dark"] hr {
     border-color: var(--np-border);
 }
+/* FIX TOP NAVIGATION MENU */
 
+nav,
+.nav-links,
+.navbar-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 22px;
+}
+
+nav a,
+.nav-links a,
+.navbar-links a {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    flex-shrink: 0;
+}
