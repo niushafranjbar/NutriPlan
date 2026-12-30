@@ -10,6 +10,7 @@ from .views import (
     WeightEntryDetailView,
     RestaurantSearchView,
     AnalyticsEventView,
+    AdminDashboardStatsView,
 )
 
 urlpatterns = [
@@ -27,4 +28,6 @@ urlpatterns = [
     path('restaurants/', RestaurantSearchView.as_view(), name='restaurant-search'),
 
     path('analytics/events/', AnalyticsEventView.as_view(), name='analytics-events'),
+
+    path('admin/dashboard/', AdminDashboardStatsView.as_view(), name='admin-dashboard-stats'),
 ]

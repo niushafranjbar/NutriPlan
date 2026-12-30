@@ -3,6 +3,7 @@ import urllib.parse
 import urllib.request
 import urllib.error
 
+from django.db.models import Count
 from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model
 from django.shortcuts import get_object_or_404
@@ -10,7 +11,7 @@ from django.shortcuts import get_object_or_404
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.authtoken.models import Token
 
 from .models import UserProfile, MealEntry, WeightEntry, AnalyticsEvent
@@ -403,3 +404,59 @@ class AnalyticsEventView(APIView):
             {"message": "Event recorded."},
             status=status.HTTP_201_CREATED
         )        
+class AdminDashboardStatsView(APIView):
+
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+
+        User = get_user_model()
+
+        total_users = User.objects.count()
+        total_meals = MealEntry.objects.count()
+        total_weights = WeightEntry.objects.count()
+
+        total_page_views = AnalyticsEvent.objects.filter(
+            event_type="page_view"
+        ).count()
+
+        total_feature_uses = AnalyticsEvent.objects.filter(
+            event_type="feature_use"
+        ).count()
+
+        popular_pages = (
+            AnalyticsEvent.objects
+            .filter(event_type="page_view")
+            .exclude(page="")
+            .values("page")
+            .annotate(views=Count("id"))
+            .order_by("-views")[:5]
+        )
+
+        recent_activity = (
+            AnalyticsEvent.objects
+            .select_related("user")
+            .order_by("-created_at")[:10]
+        )
+
+        recent_activity_data = []
+
+        for event in recent_activity:
+            recent_activity_data.append({
+                "event_type": event.event_type,
+                "page": event.page,
+                "username": (
+                    event.user.username if event.user else "Anonymous"
+                ),
+                "created_at": event.created_at.isoformat()
+            })
+
+        return Response({
+            "total_users": total_users,
+            "total_meals": total_meals,
+            "total_weights": total_weights,
+            "total_page_views": total_page_views,
+            "total_feature_uses": total_feature_uses,
+            "popular_pages": list(popular_pages),
+            "recent_activity": recent_activity_data
+        })
