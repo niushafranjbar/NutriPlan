@@ -2,7 +2,9 @@ import json
 import urllib.parse
 import urllib.request
 import urllib.error
-
+from datetime import timedelta
+from django.utils import timezone
+from django.db.models.functions import TruncDate
 from django.db.models import Count
 from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model
@@ -451,6 +453,38 @@ class AdminDashboardStatsView(APIView):
                 "created_at": event.created_at.isoformat()
             })
 
+        # Last 7 days traffic
+        today = timezone.localdate()
+        start_date = today - timedelta(days=6)
+
+        daily_stats = (
+            AnalyticsEvent.objects
+            .filter(
+                event_type="page_view",
+                created_at__date__gte=start_date,
+                created_at__date__lte=today
+            )
+            .annotate(day=TruncDate("created_at"))
+            .values("day")
+            .annotate(views=Count("id"))
+            .order_by("day")
+        )
+
+        daily_views_dict = {
+            item["day"]: item["views"]
+            for item in daily_stats
+        }
+
+        daily_page_views = []
+
+        for i in range(7):
+            day = start_date + timedelta(days=i)
+
+            daily_page_views.append({
+                "date": day.isoformat(),
+                "views": daily_views_dict.get(day, 0)
+            })
+
         return Response({
             "total_users": total_users,
             "total_meals": total_meals,
@@ -458,5 +492,6 @@ class AdminDashboardStatsView(APIView):
             "total_page_views": total_page_views,
             "total_feature_uses": total_feature_uses,
             "popular_pages": list(popular_pages),
-            "recent_activity": recent_activity_data
+            "recent_activity": recent_activity_data,
+            "daily_page_views": daily_page_views
         })
